@@ -8,8 +8,8 @@
                 <h1>Speaking</h1>
                 <p class="lede">A record of talks, workshops and panels for ministries, agencies, universities, companies and community groups. This archive lists {{ $total }} documented sessions, with photos and stories where available.</p>
             </div>
-            <div class="phero__media">
-                <x-photo name="profile-metallicgold" alt="Saiffil in a gold blazer"
+            <div class="phero__media phero__media--portrait">
+                <x-photo name="profile-brocadecladpresenter" alt="Saiffil presenting with a headset microphone"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
             </div>
         </div>

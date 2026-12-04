@@ -20,7 +20,7 @@
 @endphp
 
 <div>
-    <section class="phero phero--wide">
+    <section class="phero phero--wide phero--journal">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">Notes from a connected world</p>
@@ -28,7 +28,7 @@
                 <p class="lede">How I think and teach across software, business, learning and creative work. Explore practical notes across five connected topics, alongside talks and workshops in the Speaking archive.</p>
                 <p class="small"><a class="link" href="{{ route('speaking') }}">Browse talks, workshops and panels</a></p>
             </div>
-            <div class="phero__media phero__media--wide">
+            <div class="phero__media phero__media--portrait">
                 <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
                          sizes="(max-width: 900px) 100vw, 50vw" :eager="true" />
             </div>

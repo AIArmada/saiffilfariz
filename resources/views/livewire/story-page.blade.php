@@ -5,7 +5,7 @@
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">A story that starts in 1989</p>
-                <h1>About me</h1>
+                <h1>My story.</h1>
                 <p class="lede">I am curious about how things work and stubborn about making them useful. My first contact with technology was a VTech Talking WhizKid in 1989. I went online in 1996. Today, I connect AI, business and people through the software and creative work I make, the rooms I teach in and the teams I work with.</p>
             </div>
             <div class="phero__media phero__media--portrait">

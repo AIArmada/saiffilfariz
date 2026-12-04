@@ -28,6 +28,27 @@ class SiteRebuildQualityGatesTest extends TestCase
             ->assertSee('data-chapter="story"', false);
     }
 
+    public function test_article_cover_does_not_present_generated_personal_imagery_as_a_photograph(): void
+    {
+        $post = \App\Models\Post::create([
+            'slug' => 'portrait-provenance',
+            'title' => 'Portrait provenance',
+            'dek' => 'An editorial cover is used instead of an unverified photograph.',
+            'pillar' => 'character',
+            'format' => 'Essay',
+            'audience' => 'Individual',
+            'reading_time' => 1,
+            'image' => 'story-reflective-closing',
+            'body' => 'A note.',
+            'published_at' => now()->subDay(),
+        ]);
+
+        $this->get($post->url())
+            ->assertOk()
+            ->assertSee('class="post-cover"', false)
+            ->assertDontSee('story-reflective-closing-', false);
+    }
+
     public function test_home_recognition_renders_with_letter_link(): void
     {
         $this->get('/')

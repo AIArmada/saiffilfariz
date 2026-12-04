@@ -30,7 +30,7 @@
     @vite(['resources/css/site.css', 'resources/js/app.js'], 'app')
     @livewireStyles
 </head>
-<body data-menu="closed" data-hero-header="standard" data-chapter="{{ request()->route()?->getName() }}">
+<body data-menu="closed" data-hero-header="standard" data-chapter="{{ request()->route()?->getName() }}" @if (request()->routeIs('pillar')) data-topic="{{ request()->route('pillar') }}" @endif>
     <a class="skip" href="#main">Skip to content</a>
 
     <x-site-header />

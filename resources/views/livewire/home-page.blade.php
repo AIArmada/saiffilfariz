@@ -40,6 +40,31 @@
         </div>
     </section>
 
+    <section class="section identity-business" aria-labelledby="identity-business-title">
+        <div class="wrap">
+            <div class="head">
+                <div>
+                    <p class="label">01 / Business and commerce</p>
+                    <h2 id="identity-business-title">From ideas to real-world work.</h2>
+                </div>
+                <p class="body">Building a business means connecting the product, the people, the technology and the story. Here are some of the things that connection made possible.</p>
+            </div>
+            <div class="identity-business__grid">
+                <figure>
+                    <x-photo name="proof-airasia-cellmaxx-tarmac" alt="AirAsia aircraft carrying CellMaxx branding in 2017" sizes="(max-width: 720px) 100vw, 65vw" />
+                    <figcaption class="caption">CellMaxx aircraft livery · 2017</figcaption>
+                </figure>
+                <div class="identity-business__aside">
+                    <figure>
+                        <x-photo name="proof-maxxima-hq" alt="Maxxima headquarters" sizes="(max-width: 720px) 100vw, 35vw" />
+                        <figcaption class="caption">Maxxima headquarters</figcaption>
+                    </figure>
+                    <a class="link" href="{{ route('story') }}#business">Explore the business story <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <x-creations-showcase />
 
     <section class="section" id="work-with-me">
@@ -166,8 +191,7 @@
             @if ($featured)
                 <article class="card card--feature">
                     <div class="card__media">
-                        <x-photo :name="$featured->image ?? 'purpose-mountain'" :alt="$featured->title"
-                                 sizes="(max-width: 900px) 100vw, 50vw" />
+                        <x-post-cover :post="$featured" sizes="(max-width: 900px) 100vw, 50vw" />
                     </div>
                     <div class="card__body">
                         <div class="tag-row">

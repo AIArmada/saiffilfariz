@@ -16,7 +16,7 @@
 @endphp
 
 <div>
-    <section class="phero phero--plain">
+    <section class="phero phero--plain phero--series">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <a class="crumb" href="{{ route('speaking') }}">

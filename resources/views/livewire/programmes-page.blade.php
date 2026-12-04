@@ -12,7 +12,7 @@
                     <a class="btn btn--ghost" href="#details">See dates and prices</a>
                 </div>
             </div>
-            <div class="phero__media phero__media--wide">
+            <div class="phero__media phero__media--portrait">
                 <x-photo name="profile-mustardshirt" alt="Saiffil in a mustard shirt, ready to teach"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
             </div>

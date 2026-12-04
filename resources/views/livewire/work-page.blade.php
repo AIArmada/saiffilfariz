@@ -13,7 +13,7 @@
                     <a class="btn btn--ghost" href="{{ route('creations') }}">Explore my creations</a>
                 </div>
             </div>
-            <div class="phero__media">
+            <div class="phero__media phero__media--portrait">
                 <x-photo name="profile-bluevest" alt="Saiffil Fariz in a blue vest, ready to talk"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
             </div>
