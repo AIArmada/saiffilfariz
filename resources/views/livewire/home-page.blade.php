@@ -19,14 +19,18 @@
         </div>
     </section>
 
-    <div class="wrap connection-rail">
-        <p class="connection-rail__intro">Five disciplines. One perspective.</p>
-        <nav class="connection-rail__links" aria-label="Explore the five disciplines">
+    <section class="connection-rail" aria-label="Explore the five disciplines">
+        <div class="wrap connection-rail__intro"><p>Five disciplines. One perspective.</p></div>
+        <nav class="connection-rail__links" aria-label="Five disciplines">
             @foreach (config('site.pillars', []) as $pillar)
-                <a href="{{ route('pillar', $pillar['slug']) }}">{{ $pillar['name'] }}</a>
+                <a href="{{ route('pillar', $pillar['slug']) }}">
+                    <x-photo :name="$pillar['image']" alt="" sizes="(max-width: 720px) 50vw, 20vw" />
+                    <span class="connection-rail__index">0{{ $loop->iteration }}</span>
+                    <span class="connection-rail__title">{{ $pillar['name'] }} <span aria-hidden="true">↗</span></span>
+                </a>
             @endforeach
         </nav>
-    </div>
+    </section>
 
     <section class="strip identity-facts">
         <div class="wrap strip__grid">

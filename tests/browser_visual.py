@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 BASE = os.environ.get("APP_URL", "http://127.0.0.1:8123").rstrip("/")
 OUTPUT = Path("storage/app/visual-qa")
@@ -48,12 +48,15 @@ def verify(page, label, route, size):
         assert not broken, f"{label}: broken images {broken}"
         page.screenshot(path=str(OUTPUT / f"{label}-{size}.png"), full_page=True, animations="disabled")
     if label == "home" and size != "desktop":
-        button = page.get_by_role("button", name="Open menu")
+        button = page.locator("[data-burger]")
         button.click()
-        assert page.locator("#mobile-nav").is_visible()
+        expect(button).to_have_attribute("aria-expanded", "true")
+        expect(page.locator("body")).to_have_attribute("data-menu", "open")
+        expect(page.locator("#mobile-nav")).to_be_visible()
         assert page.locator("main").get_attribute("inert") is not None
         page.keyboard.press("Escape")
-        assert button.get_attribute("aria-expanded") == "false"
+        expect(button).to_have_attribute("aria-expanded", "false")
+        expect(page.locator("#mobile-nav")).not_to_be_visible()
     assert not errors, f"{label}: browser errors {errors}"
 
 

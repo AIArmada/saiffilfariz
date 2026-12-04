@@ -14,14 +14,16 @@ function setMenu(open) {
 
   document.getElementById('main')?.toggleAttribute('inert', open);
   document.querySelector('.site-footer')?.toggleAttribute('inert', open);
+  document.querySelector('.skip')?.toggleAttribute('inert', open);
   document.body.style.overflow = open ? 'hidden' : '';
 
   if (open) {
-    mobileNav?.querySelector('a')?.focus();
+    mobileNav?.querySelector('a')?.focus({ preventScroll: true });
   }
 }
 
-burger?.addEventListener('click', () => {
+burger?.addEventListener('click', (event) => {
+  event.stopPropagation();
   setMenu(document.body.dataset.menu !== 'open');
 });
 
