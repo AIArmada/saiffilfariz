@@ -117,7 +117,9 @@ h4, .h4 { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .link:hover { text-decoration-color: transparent; }
 .link--ink { color: var(--ink); }
 .chip { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 12px; line-height: 1.4; transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
-a.chip:hover { border-color: var(--accent); color: var(--accent); }
+a.chip:hover { border-color: var(--accent); }
+a.chip:not(.chip--on):hover { color: var(--accent); }
+a.chip--on:hover { color: var(--button-ink); }
 .chip--on { border-color: var(--accent); background: var(--accent); color: var(--button-ink); font-weight: 600; }
 .chip--accent { border-color: var(--rule-2); background: var(--accent-soft); color: var(--accent); }
 .chip--terra { border-color: var(--rule); background: var(--paper-2); color: var(--ink-2); }
@@ -206,7 +208,7 @@ body[data-menu="open"] .mobile-nav { visibility: visible; pointer-events: auto; 
 .service-row__copy > p:not(.small) { max-width: 46ch; color: var(--ink-2); font-size: 17px; line-height: 1.75; }
 .service-row__copy .link { align-self: flex-start; margin-top: 8px; }
 
-.card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: linear-gradient(140deg, rgba(225, 187, 124, .055), transparent 50%), var(--surface); box-shadow: inset 0 1px 0 rgba(255, 245, 221, .035); transition: border-color .2s ease; }
+.card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); transition: border-color .2s ease; }
 a.card:hover { border-color: var(--accent); }
 .card__media { overflow: hidden; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--rule); background: var(--paper-3); }
 .card__media picture, .card__media img { width: 100%; height: 100%; }
@@ -264,7 +266,7 @@ a.card:hover { border-color: var(--accent); }
 .proof-doc p { margin-top: 6px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
 .proof-doc .link { margin-top: 12px; font-size: 13px; }
 .origin-photo { padding: 14px; border: 1px solid var(--rule-2); background: var(--surface); }
-.origin-photo__image { display: grid; min-height: 320px; padding: 24px; place-items: center; background: radial-gradient(ellipse at center, #302B20, #131414 76%); }
+.origin-photo__image { display: grid; min-height: 320px; padding: 24px; place-items: center; background: var(--paper-2); }
 .origin-photo__image picture { width: min(100%, 337px); }
 .origin-photo__image img { width: 100%; height: auto; }
 .origin-photo figcaption { padding: 16px 4px 2px; line-height: 1.6; }
@@ -447,7 +449,7 @@ a.card:hover { border-color: var(--accent); }
 .input, .select, .textarea { display: block; width: 100%; min-height: 52px; padding: 13px 15px; border: 1px solid var(--rule-2); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.5; transition: border-color .2s ease, box-shadow .2s ease; }
 .textarea { min-height: 128px; resize: vertical; }
 .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); outline-offset: 2px; }
-.field-error { display: block; margin-top: 7px; color: #E69B85; font-size: 13px; font-weight: 500; }
+.field-error { display: block; margin-top: 7px; color: #B42318; font-size: 13px; font-weight: 500; }
 .form-note { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .form-card { width: 100%; padding: clamp(26px, 3.5vw, 48px); border-color: var(--rule-2); box-shadow: none; }
 .alert { padding: 16px; border: 1px solid var(--rule); background: var(--paper-2); font-size: 15px; }
@@ -1122,3 +1124,5 @@ body[data-topic="character"] .phero--topic { background: #F5E9DF; --accent: #754
   .identity-business__aside img { aspect-ratio: 16 / 10; }
   .phero--journal .phero__media { max-height: 370px; }
 }
+
+.programme-image-caption { margin-top: 10px; }

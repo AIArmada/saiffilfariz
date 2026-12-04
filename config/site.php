@@ -423,6 +423,7 @@ return [
             'price' => 'RM 1,850',
             'price_note' => 'per person',
             'image' => 'talk-ntw-2025-ai',
+            'image_caption' => 'From the speaking archive: National Training Week 2025.',
             'featured' => true,
         ],
         [
@@ -437,6 +438,7 @@ return [
             'price' => 'RM 980',
             'price_note' => 'per person',
             'image' => 'editorial-brand-studio-v1',
+            'image_caption' => 'Illustrative brand design materials.',
             'featured' => false,
         ],
         [
@@ -451,6 +453,7 @@ return [
             'price' => 'From RM 12,000',
             'price_note' => 'per cohort',
             'image' => 'talk-matrade-celik-ai-2026-08',
+            'image_caption' => 'From the speaking archive: MATRADE AI literacy sessions.',
             'featured' => false,
         ],
     ],

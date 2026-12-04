@@ -45,9 +45,11 @@
 
             @foreach ($programmes as $i => $programme)
                 <article class="prog">
-                    <div class="prog__media">
-                        <x-photo :name="$programme['image']" :alt="$programme['name']"
-                                 sizes="(max-width: 900px) 100vw, 40vw" />
+                    <div>
+                        <div class="prog__media">
+                            <x-photo :name="$programme['image']" alt="" sizes="(max-width: 900px) 100vw, 40vw" />
+                        </div>
+                        <p class="caption programme-image-caption">{{ $programme['image_caption'] }}</p>
                     </div>
                     <div class="prog__content">
                         <div class="prog__head">
