@@ -19,6 +19,15 @@ class SiteRebuildQualityGatesTest extends TestCase
             ->assertSee('data-chapter="home"', false);
     }
 
+    public function test_story_uses_repository_portraits(): void
+    {
+        $this->get('/story')
+            ->assertOk()
+            ->assertSee('profile-navyblue-', false)
+            ->assertDontSee('story-reflective-closing-', false)
+            ->assertSee('data-chapter="story"', false);
+    }
+
     public function test_home_recognition_renders_with_letter_link(): void
     {
         $this->get('/')

@@ -29,7 +29,7 @@
                 <p class="small"><a class="link" href="{{ route('speaking') }}">Browse talks, workshops and panels</a></p>
             </div>
             <div class="phero__media phero__media--wide">
-                <x-photo name="editorial-fieldnotes-v1" alt="Gold-edged pages unfolding into a flowing metallic ribbon"
+                <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
                          sizes="(max-width: 900px) 100vw, 50vw" :eager="true" />
             </div>
         </div>

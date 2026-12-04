@@ -76,32 +76,15 @@
     <x-build-showcase />
 
     <section class="section section--tight section--pine">
-        <div class="wrap">
-            @php($featuredProgramme = collect(config('site.programmes'))->firstWhere('featured', true))
-            <article class="card card--feature">
-                <div class="card__media">
-                    <x-photo :name="$featuredProgramme['image']" :alt="$featuredProgramme['name']"
-                             sizes="(max-width: 900px) 100vw, 50vw" />
-                </div>
-                <div class="card__body">
-                    <p class="small">Next programme</p>
-                    <h3>{{ $featuredProgramme['name'] }}</h3>
-                    <p>{{ $featuredProgramme['summary'] }}</p>
-                    <div class="tag-row">
-                        <span class="chip chip--accent">{{ $featuredProgramme['format'] }}</span>
-                        <span class="chip">{{ $featuredProgramme['location'] }}</span>
-                        <span class="chip">{{ $featuredProgramme['seats'] }}</span>
-                    </div>
-                    <p class="prog__price">
-                        {{ $featuredProgramme['price'] }}
-                        <span>{{ $featuredProgramme['price_note'] }}</span>
-                    </p>
-                    <p class="caption">{{ $featuredProgramme['dates'] }}</p>
-                    <div class="card__foot">
-                        <a class="btn btn--primary" href="{{ route('programmes') }}">Reserve a seat</a>
-                    </div>
-                </div>
-            </article>
+        <div class="wrap split">
+            <div class="stack">
+                <p class="label accent">Learn with me</p>
+                <h2>Make knowledge useful.</h2>
+                <p class="body">Explore practical AI programmes for individuals and teams, built around the work you actually do.</p>
+                <div><a class="btn" href="{{ route('programmes') }}">Explore programmes <span aria-hidden="true">↗</span></a></div>
+            </div>
+            <x-photo name="talk-matrade-celik-ai-2026-08" alt="MATRADE AI literacy engagement photograph"
+                     sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
     </section>
 

@@ -44,6 +44,13 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+window.matchMedia('(min-width: 981px)').addEventListener('change', (event) => {
+  if (event.matches && document.body.dataset.menu === 'open') {
+    setMenu(false);
+    document.querySelector('.desktop-nav a[aria-current="page"]')?.focus();
+  }
+});
+
 const lightbox = document.querySelector('[data-lightbox-dialog]');
 
 if (lightbox && typeof lightbox.showModal === 'function') {

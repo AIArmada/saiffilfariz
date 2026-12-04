@@ -9,7 +9,7 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a class="brand" href="{{ route('home') }}" aria-label="Saiffil Fariz">
-                    <span class="brand__name">saiffilfariz<span aria-hidden="true">.</span></span>
+                    <span class="brand__name">Saiffil Fariz<span aria-hidden="true">.</span></span>
                 </a>
                 <p>{{ config('site.positioning.bio') }} I live in {{ config('site.contact.city') }}.</p>
             </div>

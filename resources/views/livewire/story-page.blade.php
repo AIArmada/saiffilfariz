@@ -412,7 +412,7 @@
 
     <section class="band">
         <div class="band__media">
-            <x-photo name="story-reflective-closing" alt="Saiffil looking out over a city at dusk"
+            <x-photo name="profile-bluevest" alt="Saiffil Fariz in a blue vest"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">
