@@ -1,27 +1,21 @@
 <div>
-    <section class="hero hero--connected">
-        <picture class="hero__visual" aria-hidden="true">
-            <source media="(max-width: 720px)"
-                    srcset="{{ asset('assets/img/generated/home-hero-connected-intelligence-phone.jpg') }}"
-                    width="1122" height="1402">
-            <source media="(max-width: 1100px)"
-                    srcset="{{ asset('assets/img/generated/home-hero-connected-intelligence-tablet.jpg') }}"
-                    width="1448" height="1086">
-            <img class="hero__art" src="{{ asset('assets/img/generated/home-hero-connected-intelligence.webp') }}"
-                 alt="" width="1672" height="941" fetchpriority="high">
-        </picture>
-        <div class="wrap hero__inner">
-            <div class="hero__copy">
-                <p class="hero__eyebrow">{{ config('site.positioning.name') }} <span>{{ config('site.positioning.themes') }}</span></p>
-                <h1>Outthink.<br>Outcreate.<br><em>Outlead.</em></h1>
-                <p class="lede">
-                    I connect technology, business and people — turning complex ideas into things people can understand, use and grow with.
-                </p>
+    <section class="hero hero--identity">
+        <div class="wrap identity-hero">
+            <div class="identity-hero__copy">
+                <p class="label identity-hero__eyebrow">Programmer / Entrepreneur / Educator / Creator</p>
+                <h1>Saiffil<br>Fariz<span>.</span></h1>
+                <p class="identity-hero__statement">Different worlds.<br><em>One purpose.</em></p>
+                <p class="lede">I build technology, grow businesses, create meaningful experiences and share what I learn.</p>
                 <div class="hero__actions">
-                    <a class="btn hero__primary" href="{{ route('work') }}#enquire">Let’s work together <span aria-hidden="true">→</span></a>
-                    <a class="btn hero__secondary" href="{{ route('story') }}">Explore my world</a>
+                    <a class="btn" href="{{ route('story') }}">Explore my story <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn--ghost" href="{{ route('creations') }}">See my work</a>
                 </div>
             </div>
+            <figure class="identity-hero__portrait">
+                <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit"
+                         sizes="(max-width: 720px) 90vw, 44vw" :eager="true" />
+                <figcaption class="caption">Saiffil Fariz · Malaysia</figcaption>
+            </figure>
         </div>
     </section>
 
@@ -34,7 +28,7 @@
         </nav>
     </div>
 
-    <section class="strip">
+    <section class="strip identity-facts">
         <div class="wrap strip__grid">
             @foreach (config('site.facts') as $fact)
                 <div>
@@ -113,7 +107,7 @@
 
     <section class="band section--paper">
         <div class="band__media">
-            <x-photo name="home-beach" alt="Two boys running through the sea at sunset"
+            <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil with his Talking WhizKid in 1989"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">

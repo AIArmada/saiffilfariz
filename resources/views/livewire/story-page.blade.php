@@ -9,7 +9,7 @@
                 <p class="lede">I am curious about how things work and stubborn about making them useful. My first contact with technology was a VTech Talking WhizKid in 1989. I went online in 1996. Today, I connect AI, business and people through the software and creative work I make, the rooms I teach in and the teams I work with.</p>
             </div>
             <div class="phero__media phero__media--portrait">
-                <x-photo name="saiffil-fariz-gold-portrait" alt="Saiffil Fariz in a metallic gold blazer"
+                <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
                          sizes="(max-width: 720px) min(90vw, 440px), 440px" :eager="true" />
             </div>
         </div>

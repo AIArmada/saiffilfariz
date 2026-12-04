@@ -9,6 +9,16 @@ class SiteRebuildQualityGatesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_home_uses_the_repository_profile_instead_of_generated_hero_art(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('profile-charcoalgrey-', false)
+            ->assertDontSee('home-hero-connected-intelligence', false)
+            ->assertDontSee('home-beach-', false)
+            ->assertSee('data-chapter="home"', false);
+    }
+
     public function test_home_recognition_renders_with_letter_link(): void
     {
         $this->get('/')

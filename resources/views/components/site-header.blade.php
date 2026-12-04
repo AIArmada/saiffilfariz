@@ -11,7 +11,16 @@
 
 <header class="site-header">
     <div class="wrap header-inner">
-        <a class="header-home" href="{{ route('home') }}" aria-label="Saiffil Fariz home">saiffilfariz</a>
+        <a class="header-home" href="{{ route('home') }}" aria-label="Saiffil Fariz home">Saiffil Fariz<span aria-hidden="true">.</span></a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+            @foreach ($nav as $item)
+                @php
+                    $isCurrent = request()->routeIs($item['route'])
+                        || collect($item['also'])->contains(fn ($name) => request()->routeIs($name));
+                @endphp
+                <a href="{{ route($item['route']) }}" @if ($isCurrent) aria-current="page" @endif>{{ $item['label'] }}</a>
+            @endforeach
+        </nav>
         <button type="button" class="burger" data-burger aria-expanded="false"
                 aria-controls="mobile-nav" aria-label="Open menu">
             <span class="burger__label">Menu</span>
