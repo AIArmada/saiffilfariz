@@ -37,6 +37,13 @@ def verify(page, label, route, size):
     assert page.locator("main h1").count() == 1, f"{label}: missing or duplicate main heading"
     assert page.locator("main h1").is_visible(), f"{label}: hidden heading"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{label}: horizontal overflow"
+    if label == "home":
+        art = page.locator(".v3-home-art")
+        portrait = page.locator(".v3-home-portrait")
+        assert art.evaluate("(el) => getComputedStyle(el).opacity") == "1"
+        assert art.locator("img").evaluate("(el) => getComputedStyle(el).filter") == "none"
+        assert portrait.evaluate("(el) => getComputedStyle(el).opacity") == "1"
+        assert portrait.evaluate("(el) => Number(getComputedStyle(el).zIndex) > Number(getComputedStyle(el.closest('.hero--connected'), '::before').zIndex)")
     if size in ("desktop", "mobile"):
         page.evaluate("""async () => {
             const images = [...document.images].filter(img => img.getClientRects().length && img.getAttribute('src'));
