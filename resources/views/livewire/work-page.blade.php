@@ -1,21 +1,21 @@
 <x-slot:title>Work together | Saiffil Fariz</x-slot:title>
 <x-slot:description>Tell Saiffil Fariz what you are trying to make possible: invite him to speak, train your team, build software or explore a partnership.</x-slot:description>
 
-<div>
+<div class="v3-page v3-page--contact">
     <section class="phero">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">Tell me what you are trying to make possible.</p>
-                <h1>Let’s talk</h1>
-                <p class="lede">You do not need a perfect brief. Start with the people, the problem and the outcome you want. Help your people understand AI, improve the way your team works, build a useful product or bring a creative idea to life.</p>
+                <h1>Good things begin<br>with a conversation.</h1>
+                <p class="lede">You do not need a finished brief. Tell me what you are working on, who it is for and what you would like to change. We can figure out the next step together.</p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="#intents">Start with your intent</a>
                     <a class="btn btn--ghost" href="{{ route('creations') }}">Explore my creations</a>
                 </div>
             </div>
-            <div class="phero__media">
+            <div class="phero__media phero__media--portrait v3-contact-portrait">
                 <x-photo name="profile-bluevest" alt="Saiffil Fariz in a blue vest, ready to talk"
-                         sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
+                         sizes="(max-width: 480px) 65vw, (max-width: 720px) 70vw, 44vw" :eager="true" class="cutout-top" />
             </div>
         </div>
     </section>
@@ -23,7 +23,7 @@
     <section class="section section--ink" id="intents" aria-labelledby="work-intents-heading">
         <div class="wrap">
             <div class="head">
-                <h2 id="work-intents-heading">Start with your intent</h2>
+                <h2 id="work-intents-heading">Ways we can collaborate</h2>
                 <p class="body">Pick whichever is closest to what you need. Each path leads somewhere specific — or enquire below and choose as you write.</p>
             </div>
             <div class="grid grid--4">
@@ -34,6 +34,7 @@
                     ['Explore a partnership', 'A creative collaboration, media project or something neither of us has named yet.', null, 'enquire', 'Enquire below'],
                 ] as $path)
                     <article class="card card--flat">
+                        <p class="v3-intent-number" aria-hidden="true">0{{ $loop->iteration }}</p>
                         <h3>{{ $path[0] }}</h3>
                         <p>{{ $path[1] }}</p>
                         <div class="card__foot" style="border-top:0;padding-top:0">
@@ -52,7 +53,7 @@
     <section class="section section--tight section--muted" id="enquire" aria-labelledby="enquire-heading">
         <div class="wrap split split--top">
             <div class="stack">
-                <h2 id="enquire-heading">Send one enquiry</h2>
+                <h2 id="enquire-heading">Tell me about your idea.</h2>
                 <p class="body">Choose what you would like to do and the form adjusts. I read every message myself and reply within two working days.</p>
                 <p class="small">Prefer email? Write to <a class="link" href="mailto:{{ config('site.contact.email') }}">{{ config('site.contact.email') }}</a>.</p>
             </div>
@@ -87,7 +88,7 @@
 
     <section class="band">
         <div class="band__media">
-            <x-photo name="work-training-room" alt="A training room mid-workshop"
+            <x-photo name="talk-matrade-celik-ai-2026-08" alt="MATRADE AI literacy engagement photograph"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">

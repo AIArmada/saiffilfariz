@@ -23,8 +23,7 @@
 
     <div class="article-image">
         <figure class="article-hero">
-            <x-photo :name="$post->image ?: 'purpose-mountain'" :alt="$post->title"
-                     sizes="(max-width: 960px) 100vw, 960px" :eager="true" />
+            <x-post-cover :post="$post" sizes="(max-width: 960px) 100vw, 960px" :eager="true" />
         </figure>
     </div>
 

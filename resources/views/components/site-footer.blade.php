@@ -1,37 +1,37 @@
 <footer class="site-footer">
     <div class="wrap">
         <div class="footer-intro">
-            <p>Independent mind.<br><em>Connected worlds.</em></p>
+            <div class="footer-signature"><img src="{{ asset('images/identity/monogram.svg') }}" alt="" width="56" height="56"><p>Still curious.<br><em>Still building.</em></p></div>
             <a class="footer-contact" href="mailto:{{ config('site.contact.email') }}">
                 Start a conversation <span aria-hidden="true">↗</span>
             </a>
         </div>
         <div class="footer-grid">
             <div class="footer-brand">
-                <a class="brand" href="{{ route('home') }}" aria-label="Saiffil Fariz">
-                    <span class="brand__name">saiffilfariz<span aria-hidden="true">.</span></span>
+                <a class="brand" href="{{ route('home') }}">
+                    <span class="brand__name">Saiffil Fariz<span aria-hidden="true">.</span></span>
                 </a>
                 <p>{{ config('site.positioning.bio') }} I live in {{ config('site.contact.city') }}.</p>
             </div>
 
             <div>
-                <h4>Pages</h4>
-                <a href="{{ route('story') }}">About me</a>
-                <a href="{{ route('work') }}">Work together</a>
-                <a href="{{ route('creations') }}">Creations</a>
-                <a href="{{ route('speaking') }}">Past sessions</a>
+                <h2>Explore</h2>
+                <a href="{{ route('story') }}">My Story</a>
+                <a href="{{ route('work') }}">Work With Me</a>
+                <a href="{{ route('creations') }}">My Work</a>
+                <a href="{{ route('speaking') }}">Speaking & Learning</a>
                 <a href="{{ route('ideas') }}">Ideas</a>
             </div>
 
             <div>
-                <h4>Services</h4>
+                <h2>Work together</h2>
                 @foreach (config('site.services') as $serviceRoute => $service)
                     <a href="{{ route($serviceRoute).($service['anchor'] ? '#'.$service['anchor'] : '') }}">{{ $service['action'] }}</a>
                 @endforeach
             </div>
 
             <div>
-                <h4>Ideas by topic</h4>
+                <h2>Ideas by topic</h2>
                 @foreach (config('site.pillars') as $pillar)
                     <a href="{{ route('pillar', $pillar['slug']) }}">{{ $pillar['name'] }}</a>
                 @endforeach

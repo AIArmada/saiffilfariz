@@ -1,38 +1,47 @@
-<div>
+<div class="v3-page v3-page--home">
     <section class="hero hero--connected">
-        <picture class="hero__visual" aria-hidden="true">
-            <source media="(max-width: 720px)"
-                    srcset="{{ asset('assets/img/generated/home-hero-connected-intelligence-phone.jpg') }}"
-                    width="1122" height="1402">
-            <source media="(max-width: 1100px)"
-                    srcset="{{ asset('assets/img/generated/home-hero-connected-intelligence-tablet.jpg') }}"
-                    width="1448" height="1086">
-            <img class="hero__art" src="{{ asset('assets/img/generated/home-hero-connected-intelligence.webp') }}"
-                 alt="" width="1672" height="941" fetchpriority="high">
-        </picture>
+        <div class="hero__visual v3-home-art" aria-hidden="true">
+            <x-photo name="editorial-confluence-v1" alt="" sizes="100vw" :eager="true" />
+        </div>
+        <div class="v3-home-portrait">
+            <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit" sizes="(max-width: 720px) 60vw, 44vw" :eager="true" />
+        </div>
         <div class="wrap hero__inner">
             <div class="hero__copy">
-                <p class="hero__eyebrow">{{ config('site.positioning.name') }} <span>{{ config('site.positioning.themes') }}</span></p>
-                <h1>Outthink.<br>Outcreate.<br><em>Outlead.</em></h1>
+                <p class="hero__eyebrow">Saiffil Fariz <span>Technology · Business · Creativity · People</span></p>
+                <h1>Different worlds.<br><em>One purpose.</em></h1>
                 <p class="lede">
-                    I connect technology, business and people — turning complex ideas into things people can understand, use and grow with.
+                    I’m a programmer, entrepreneur and lifelong learner. I build businesses, write software, explore creative ideas and share what I learn along the way.
                 </p>
                 <div class="hero__actions">
-                    <a class="btn hero__primary" href="{{ route('work') }}#enquire">Let’s work together <span aria-hidden="true">→</span></a>
-                    <a class="btn hero__secondary" href="{{ route('story') }}">Explore my world</a>
+                    <a class="btn hero__primary" href="{{ route('story') }}">Explore my story <span aria-hidden="true">→</span></a>
+                    <a class="btn hero__secondary" href="{{ route('creations') }}">See my work</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="wrap connection-rail">
-        <p class="connection-rail__intro">Five disciplines. One perspective.</p>
-        <nav class="connection-rail__links" aria-label="Explore the five disciplines">
-            @foreach (config('site.pillars', []) as $pillar)
-                <a href="{{ route('pillar', $pillar['slug']) }}">{{ $pillar['name'] }}</a>
-            @endforeach
-        </nav>
-    </div>
+
+    <x-cinematic-journey />
+
+    <section class="v3-pillars" aria-labelledby="pillars-heading">
+        <div class="wrap">
+            <div class="v3-pillars__intro">
+                <h2 id="pillars-heading">Five pillars. One direction.</h2>
+                <p>Five lenses through which I look at the world, from writing software to deciding what matters.</p>
+            </div>
+            <div class="v3-pillars__grid">
+                @foreach (config('site.pillars', []) as $index => $pillar)
+                    <a class="v3-pillar" href="{{ route('pillar', $pillar['slug']) }}">
+                        <x-discipline-art :topic="$pillar['slug']" />
+                        <span class="v3-pillar__index">0{{ $loop->iteration }} / DISCIPLINE</span>
+                        <span class="v3-pillar__label">{{ $pillar['name'] }} <span aria-hidden="true">↗</span></span>
+                        <span class="v3-pillar__description">{{ $pillar['line'] }}</span>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
 
     <section class="strip">
         <div class="wrap strip__grid">
@@ -46,16 +55,40 @@
         </div>
     </section>
 
+    <section class="section v3-business-proof" aria-labelledby="business-proof-heading">
+        <div class="wrap">
+            <div class="head">
+                <div><p class="label">From business to brand</p><h2 id="business-proof-heading">The work beyond the screen.</h2></div>
+                <p class="body">Running Maxxima taught me how technology, products, branding and execution come together. Some of that work quite literally took to the skies.</p>
+            </div>
+            <div class="v3-business-proof__grid">
+                <figure>
+                    <x-photo name="proof-airasia-cellmaxx-tarmac" alt="AirAsia aircraft carrying CellMaxx branding" sizes="(max-width: 720px) 100vw, 65vw" />
+                    <figcaption>CellMaxx aircraft livery · 2017</figcaption>
+                </figure>
+                <div class="v3-business-proof__aside">
+                    <figure>
+                        <x-photo name="proof-maxxima-hq" alt="Maxxima headquarters" sizes="(max-width: 720px) 100vw, 35vw" />
+                        <figcaption>Maxxima headquarters</figcaption>
+                    </figure>
+                    <a class="link" href="{{ route('story') }}#business">Read the business story <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <x-creations-showcase />
+    <x-build-showcase />
 
     <section class="section" id="work-with-me">
         <div class="wrap">
             <div class="head">
                 <div>
-                    <h2>What I do</h2>
+                    <p class="label accent">Working together</p>
+                    <h2>What I can help you do.</h2>
                 </div>
                 <p class="body">
-                    We can start with a talk, build your team's capability, work through a business problem or create the software that moves an idea forward. Tell me what you are trying to get done and we can find the right place to start.
+                    Bring a question, a team or a problem you have been working on. We can start with a conversation and work out the right approach.
                 </p>
             </div>
 
@@ -79,45 +112,15 @@
         </div>
     </section>
 
-    <x-build-showcase />
 
-    <section class="section section--tight section--pine">
-        <div class="wrap">
-            @php($featuredProgramme = collect(config('site.programmes'))->firstWhere('featured', true))
-            <article class="card card--feature">
-                <div class="card__media">
-                    <x-photo :name="$featuredProgramme['image']" :alt="$featuredProgramme['name']"
-                             sizes="(max-width: 900px) 100vw, 50vw" />
-                </div>
-                <div class="card__body">
-                    <p class="small">Next programme</p>
-                    <h3>{{ $featuredProgramme['name'] }}</h3>
-                    <p>{{ $featuredProgramme['summary'] }}</p>
-                    <div class="tag-row">
-                        <span class="chip chip--accent">{{ $featuredProgramme['format'] }}</span>
-                        <span class="chip">{{ $featuredProgramme['location'] }}</span>
-                        <span class="chip">{{ $featuredProgramme['seats'] }}</span>
-                    </div>
-                    <p class="prog__price">
-                        {{ $featuredProgramme['price'] }}
-                        <span>{{ $featuredProgramme['price_note'] }}</span>
-                    </p>
-                    <p class="caption">{{ $featuredProgramme['dates'] }}</p>
-                    <div class="card__foot">
-                        <a class="btn btn--primary" href="{{ route('programmes') }}">Reserve a seat</a>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <section class="band section--paper">
+    <section class="band section--paper v3-personal-band">
         <div class="band__media">
-            <x-photo name="home-beach" alt="Two boys running through the sea at sunset"
+            <x-photo name="profile-ornatebatikshirt" alt="Saiffil Fariz in a batik shirt"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">
-            <h2>A bit about me</h2>
+            <p class="label">Beyond the work</p>
+            <h2>What makes an hour worth saving.</h2>
             <p class="body">
                 I live in Shah Alam with my wife and our two boys. A lot of how I think about technology comes from home. If a tool saves me an hour, I would rather spend that hour with my family than answer more email.
             </p>
@@ -179,7 +182,8 @@
     <section class="section section--journal">
         <div class="wrap">
             <div class="head">
-                <h2>Recent ideas</h2>
+                <p class="label">The notebook</p>
+                <h2>Notes along the way.</h2>
                 <div>
                     <p class="body">I share what I learn from talks, classes and projects in different formats. Start with the newest one, or browse by topic.</p>
                     <a class="link" href="{{ route('ideas') }}">Explore ideas</a>
@@ -189,8 +193,7 @@
             @if ($featured)
                 <article class="card card--feature">
                     <div class="card__media">
-                        <x-photo :name="$featured->image ?? 'purpose-mountain'" :alt="$featured->title"
-                                 sizes="(max-width: 900px) 100vw, 50vw" />
+                        <x-post-cover :post="$featured" sizes="(max-width: 900px) 100vw, 50vw" />
                     </div>
                     <div class="card__body">
                         <div class="tag-row">
@@ -216,35 +219,11 @@
         </div>
     </section>
 
-    <section class="section">
-        <div class="wrap">
-            <div class="quote-slider" data-quote-slider>
-                @foreach ($quotes as $i => $quote)
-                    <figure class="quote" data-quote-slide @hidden($i !== 0)>
-                        <blockquote>{{ $quote['text'] }}</blockquote>
-                        <figcaption>
-                            <b>{{ $quote['name'] }}</b>
-                            {{ $quote['role'] }}
-                            @if ($quote['url'])
-                                <a class="link link--inline" href="{{ $quote['url'] }}">See the session →</a>
-                            @endif
-                        </figcaption>
-                    </figure>
-                @endforeach
-                <div class="quote-slider__controls">
-                    <button type="button" class="btn btn--sm btn--ghost" data-quote-prev aria-label="Previous testimonial">←</button>
-                    <p class="small" data-quote-status aria-live="polite">1 of {{ count($quotes) }}</p>
-                    <button type="button" class="btn btn--sm btn--ghost" data-quote-next aria-label="Next testimonial">→</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="cta" id="connect">
         <div class="wrap cta__inner">
             <x-photo name="profile-pointingforward" alt="Saiffil pointing towards you" class="cta__avatar"
                      sizes="120px" />
-            <h2>Get in touch</h2>
+            <h2>What are you curious about?</h2>
             <p class="lede">{{ config('site.contact.invitation') }}</p>
             <div class="cta__actions">
                 <a class="btn btn--primary" href="mailto:{{ config('site.contact.email') }}">Email me</a>

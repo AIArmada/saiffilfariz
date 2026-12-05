@@ -2,7 +2,7 @@
     The software side of connected intelligence. Saiffil Fariz builds websites, apps, custom systems, integrations and workflows around business needs and real people.
 </x-slot:description>
 
-<div class="build-page">
+<div class="build-page v3-page v3-page--build">
     <section class="build-opening">
         <div class="wrap build-opening__inner">
             <div class="build-opening__copy">

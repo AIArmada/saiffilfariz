@@ -10,6 +10,7 @@
     ];
 
     $label = $intents[$intent] ?? $intents['speak'];
+    $fieldPrefix = 'enquiry-'.$this->getId();
 
     $messageLabel = match ($intent) {
         'programme' => 'Which programme, and how many seats?',
@@ -41,6 +42,7 @@
         </p>
     @else
         <form wire:submit="submit" aria-label="{{ $label }}" novalidate>
+          <p class="form-note v3-required-note">Fields marked * are required.</p>
           <div class="form-rows">
             @if ($showIntentPicker)
                 <label class="field">
@@ -54,41 +56,41 @@
             @endif
             <div class="grid grid--2">
                 <label class="field">
-                    <span>Your name</span>
+                    <span>Your name <span aria-hidden="true">*</span></span>
                     <input class="input" type="text" wire:model="name" autocomplete="name"
-                           @error('name') aria-invalid="true" @enderror>
-                    @error('name') <span class="field-error">{{ $message }}</span> @enderror
+                           required @error('name') aria-invalid="true" aria-describedby="{{ $fieldPrefix }}-name-error" @enderror>
+                    @error('name') <span class="field-error" id="{{ $fieldPrefix }}-name-error" role="alert">{{ $message }}</span> @enderror
                 </label>
 
                 <label class="field">
-                    <span>Email</span>
+                    <span>Email <span aria-hidden="true">*</span></span>
                     <input class="input" type="email" wire:model="email" autocomplete="email"
-                           @error('email') aria-invalid="true" @enderror>
-                    @error('email') <span class="field-error">{{ $message }}</span> @enderror
+                           required @error('email') aria-invalid="true" aria-describedby="{{ $fieldPrefix }}-email-error" @enderror>
+                    @error('email') <span class="field-error" id="{{ $fieldPrefix }}-email-error" role="alert">{{ $message }}</span> @enderror
                 </label>
             </div>
 
             <div class="grid grid--2">
                 <label class="field">
                     <span>Organisation <span style="color:var(--muted);font-weight:400">(optional)</span></span>
-                    <input class="input" type="text" wire:model="organisation" autocomplete="organization">
-                    @error('organisation') <span class="field-error">{{ $message }}</span> @enderror
+                    <input class="input" type="text" wire:model="organisation" autocomplete="organization" @error('organisation') aria-invalid="true" aria-describedby="{{ $fieldPrefix }}-organisation-error" @enderror>
+                    @error('organisation') <span class="field-error" id="{{ $fieldPrefix }}-organisation-error" role="alert">{{ $message }}</span> @enderror
                 </label>
 
                 <label class="field">
                     <span>{{ $intent === 'speak' ? 'Event date' : 'Preferred date' }}
                         <span style="color:var(--muted);font-weight:400">(optional)</span></span>
-                    <input class="input" type="text" wire:model="preferred_date" placeholder="A month, or a specific date">
-                    @error('preferred_date') <span class="field-error">{{ $message }}</span> @enderror
+                    <input class="input" type="text" wire:model="preferred_date" placeholder="A month, or a specific date" @error('preferred_date') aria-invalid="true" aria-describedby="{{ $fieldPrefix }}-preferred_date-error" @enderror>
+                    @error('preferred_date') <span class="field-error" id="{{ $fieldPrefix }}-preferred_date-error" role="alert">{{ $message }}</span> @enderror
                 </label>
             </div>
 
             <label class="field">
-                <span>{{ $messageLabel }}</span>
+                <span>{{ $messageLabel }} <span aria-hidden="true">*</span></span>
                 <textarea class="textarea" wire:model="message" rows="5"
                           @if ($messageHint !== '') placeholder="{{ $messageHint }}" @endif
-                          @error('message') aria-invalid="true" @enderror></textarea>
-                @error('message') <span class="field-error">{{ $message }}</span> @enderror
+                          required @error('message') aria-invalid="true" aria-describedby="{{ $fieldPrefix }}-message-error" @enderror></textarea>
+                @error('message') <span class="field-error" id="{{ $fieldPrefix }}-message-error" role="alert">{{ $message }}</span> @enderror
             </label>
           </div>
 
