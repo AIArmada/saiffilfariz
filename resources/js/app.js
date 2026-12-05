@@ -14,14 +14,16 @@ function setMenu(open) {
 
   document.getElementById('main')?.toggleAttribute('inert', open);
   document.querySelector('.site-footer')?.toggleAttribute('inert', open);
+  document.querySelector('.skip')?.toggleAttribute('inert', open);
   document.body.style.overflow = open ? 'hidden' : '';
 
   if (open) {
-    mobileNav?.querySelector('a')?.focus();
+    mobileNav?.querySelector('a')?.focus({ preventScroll: true });
   }
 }
 
-burger?.addEventListener('click', () => {
+burger?.addEventListener('click', (event) => {
+  event.stopPropagation();
   setMenu(document.body.dataset.menu !== 'open');
 });
 
@@ -41,6 +43,13 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && document.body.dataset.menu === 'open') {
     setMenu(false);
     burger?.focus();
+  }
+});
+
+window.matchMedia('(min-width: 981px)').addEventListener('change', (event) => {
+  if (event.matches && document.body.dataset.menu === 'open') {
+    setMenu(false);
+    document.querySelector('.desktop-nav a[aria-current="page"]')?.focus();
   }
 });
 
@@ -271,4 +280,21 @@ document.querySelectorAll('[data-project-experience]').forEach((experience) => {
       }
     });
   }
+});
+
+/* A reading position indicator, not scroll hijacking. Native links always work. */
+document.querySelectorAll('[data-editorial-journey]').forEach((journey) => {
+  const links = [...journey.querySelectorAll('.editorial-journey__nav a')];
+  const chapters = [...journey.querySelectorAll('[data-journey-chapter]')];
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((link) => {
+        if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-25% 0px -45% 0px' });
+  chapters.forEach((chapter) => observer.observe(chapter));
 });

@@ -5,7 +5,7 @@
 
 <a class="card" href="{{ $post->url() }}">
     <div class="card__media">
-        <x-photo :name="$post->image ?: 'purpose-mountain'" :alt="$post->title" :sizes="$sizes" />
+        <x-post-cover :post="$post" :sizes="$sizes" />
     </div>
     <div class="card__body">
         <div class="tag-row">

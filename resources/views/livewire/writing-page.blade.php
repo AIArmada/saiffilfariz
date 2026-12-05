@@ -20,18 +20,20 @@
 @endphp
 
 <div>
-    <section class="phero phero--wide">
+    <section class="phero phero--wide phero--journal">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">Notes from a connected world</p>
                 <h1>Ideas</h1>
+                <p class="editorial-subtitle">Thoughts, lessons and <em>observations.</em></p>
                 <p class="lede">How I think and teach across software, business, learning and creative work. Explore practical notes across five connected topics, alongside talks and workshops in the Speaking archive.</p>
                 <p class="small"><a class="link" href="{{ route('speaking') }}">Browse talks, workshops and panels</a></p>
             </div>
-            <div class="phero__media phero__media--wide">
-                <x-photo name="editorial-fieldnotes-v1" alt="Gold-edged pages unfolding into a flowing metallic ribbon"
-                         sizes="(max-width: 900px) 100vw, 50vw" :eager="true" />
-            </div>
+            <figure class="journal-art">
+                <x-photo name="editorial-fieldnotes-v1" alt="Illustration of pages unfolding into a ribbon"
+                         sizes="(max-width: 720px) 100vw, 42vw" :eager="true" />
+                <figcaption class="caption">Ideas in motion · conceptual illustration</figcaption>
+            </figure>
         </div>
     </section>
 

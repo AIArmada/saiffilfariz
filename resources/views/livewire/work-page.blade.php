@@ -6,14 +6,15 @@
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">Tell me what you are trying to make possible.</p>
-                <h1>Let’s talk</h1>
+                <h1>Let’s talk.</h1>
+                <p class="editorial-subtitle">Good work starts with a <em>conversation.</em></p>
                 <p class="lede">You do not need a perfect brief. Start with the people, the problem and the outcome you want. Help your people understand AI, improve the way your team works, build a useful product or bring a creative idea to life.</p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="#intents">Start with your intent</a>
                     <a class="btn btn--ghost" href="{{ route('creations') }}">Explore my creations</a>
                 </div>
             </div>
-            <div class="phero__media">
+            <div class="phero__media phero__media--portrait">
                 <x-photo name="profile-bluevest" alt="Saiffil Fariz in a blue vest, ready to talk"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
             </div>
@@ -34,6 +35,7 @@
                     ['Explore a partnership', 'A creative collaboration, media project or something neither of us has named yet.', null, 'enquire', 'Enquire below'],
                 ] as $path)
                     <article class="card card--flat">
+                        <p class="label intent-index">0{{ $loop->iteration }}</p>
                         <h3>{{ $path[0] }}</h3>
                         <p>{{ $path[1] }}</p>
                         <div class="card__foot" style="border-top:0;padding-top:0">
@@ -87,7 +89,7 @@
 
     <section class="band">
         <div class="band__media">
-            <x-photo name="work-training-room" alt="A training room mid-workshop"
+            <x-photo name="talk-matrade-celik-ai-2026-08" alt="MATRADE AI literacy engagement photograph"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">

@@ -1,4 +1,12 @@
 {
+ "editorial-blueprint-study": {
+  "w": 400,
+  "h": 225,
+  "variants": [
+   400
+  ],
+  "credit": "AI-generated conceptual artwork, December 2026. Decorative illustration, not a documentary photograph."
+ },
  "editorial-brand-studio-v1": {
   "h": 1024,
   "variants": [
@@ -25,6 +33,14 @@
    1200
   ],
   "w": 1536
+ },
+ "editorial-continuous-thread": {
+  "w": 400,
+  "h": 225,
+  "variants": [
+   400
+  ],
+  "credit": "AI-generated conceptual artwork, December 2026. Decorative illustration, not a documentary photograph."
  },
  "editorial-fieldnotes-v1": {
   "h": 1024,
@@ -700,7 +716,7 @@
  "story-vtech-whizkid-device-reference-v1": {
   "credit": "VTech Holdings Limited, Annual Report 2026, printed page 23 (PDF page 25).",
   "h": 251,
-  "note": "Manufacturer archival product photograph, extracted from the report without retouching. A reference example, not the owner\u2019s personal unit.",
+  "note": "Manufacturer archival product photograph, extracted from the report without retouching. A reference example, not the owner’s personal unit.",
   "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800748.pdf#page=25",
   "variants": [
    240,

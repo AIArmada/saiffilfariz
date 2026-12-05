@@ -43,6 +43,10 @@
                 <p class="build-kicker">Bring me the messy middle</p>
                 <h2>If the process doesn't fit the tools, we can build a better fit.</h2>
                 <p class="body">You don't need a finished brief. Bring the idea, the spreadsheet, the repeated hand-off or the customer journey that keeps breaking.</p>
+                <figure class="technical-art">
+                    <x-photo name="editorial-blueprint-study" alt="" sizes="(max-width: 720px) 100vw, 320px" />
+                    <figcaption class="caption">A visual study of connected systems · illustration</figcaption>
+                </figure>
             </div>
             <div class="build-capabilities__list">
                 <article>

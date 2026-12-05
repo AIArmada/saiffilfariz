@@ -1,17 +1,19 @@
 <x-slot:description>Meet Saiffil Fariz: programmer, speaker, educator and creator connecting AI, business and people through software, learning, music and film.</x-slot:description>
 
 <div>
-    <section class="phero">
+    <section class="phero phero--life">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">A story that starts in 1989</p>
-                <h1>About me</h1>
+                <h1>My story.</h1>
+                <p class="editorial-subtitle">Curiosity came <em>first.</em></p>
                 <p class="lede">I am curious about how things work and stubborn about making them useful. My first contact with technology was a VTech Talking WhizKid in 1989. I went online in 1996. Today, I connect AI, business and people through the software and creative work I make, the rooms I teach in and the teams I work with.</p>
             </div>
-            <div class="phero__media phero__media--portrait">
-                <x-photo name="saiffil-fariz-gold-portrait" alt="Saiffil Fariz in a metallic gold blazer"
-                         sizes="(max-width: 720px) min(90vw, 440px), 440px" :eager="true" />
-            </div>
+            <figure class="life-portrait">
+                <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil Fariz as a young boy with his VTech Talking WhizKid, 1989"
+                         sizes="(max-width: 720px) 100vw, 45vw" :eager="true" />
+                <figcaption class="caption">From the personal archive · 1989 · The actual machine from this story.</figcaption>
+            </figure>
         </div>
     </section>
 
@@ -38,18 +40,10 @@
 
     <section class="section" id="first-contact">
         <div class="wrap split">
-            <div class="origin-archive">
-                <figure class="origin-photo origin-photo--personal">
-                    <div class="origin-photo__image">
-                        <x-photo name="story-saiffil-whizkid-1989-v1"
-                                 alt="Saiffil Fariz as a young boy sitting on the floor with a VTech Talking WhizKid, 1989"
-                                 sizes="(max-width: 720px) 100vw, 552px" />
-                    </div>
-                    <figcaption class="caption">
-                        Saiffil with the Talking WhizKid, 1989. The actual machine from this story.
-                        Personal photograph.
-                    </figcaption>
-                </figure>
+            <div class="life-origin">
+                <p class="label">The first chapter</p>
+                <p class="life-origin__year">1989.</p>
+                <p class="life-origin__note">Before the internet. Before the business. Before the work.</p>
             </div>
             <div class="stack">
                 <p class="label accent">1989 · The first encounter</p>
@@ -412,7 +406,7 @@
 
     <section class="band">
         <div class="band__media">
-            <x-photo name="story-reflective-closing" alt="Saiffil looking out over a city at dusk"
+            <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">

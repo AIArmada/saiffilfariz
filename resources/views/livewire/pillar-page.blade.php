@@ -2,7 +2,7 @@
 <x-slot:description>{{ $shelf['blurb'] }}</x-slot:description>
 
 <div>
-    <section class="phero">
+    <section class="phero phero--topic">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <a class="crumb" href="{{ route('ideas') }}">Ideas</a>

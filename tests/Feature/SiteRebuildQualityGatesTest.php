@@ -9,6 +9,68 @@ class SiteRebuildQualityGatesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_home_uses_the_repository_profile_instead_of_generated_hero_art(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('profile-charcoalgrey-', false)
+            ->assertDontSee('home-hero-connected-intelligence', false)
+            ->assertDontSee('home-beach-', false)
+            ->assertSee('data-chapter="home"', false);
+    }
+
+    public function test_story_uses_repository_portraits(): void
+    {
+        $this->get('/story')
+            ->assertOk()
+            ->assertSee('profile-navyblue-', false)
+            ->assertDontSee('story-reflective-closing-', false)
+            ->assertSee('data-chapter="story"', false);
+    }
+
+    public function test_article_cover_does_not_present_generated_personal_imagery_as_a_photograph(): void
+    {
+        $post = \App\Models\Post::create([
+            'slug' => 'portrait-provenance',
+            'title' => 'Portrait provenance',
+            'dek' => 'An editorial cover is used instead of an unverified photograph.',
+            'pillar' => 'character',
+            'format' => 'Essay',
+            'audience' => 'Individual',
+            'reading_time' => 1,
+            'image' => 'story-reflective-closing',
+            'body' => 'A note.',
+            'published_at' => now()->subDay(),
+        ]);
+
+        $this->get($post->url())
+            ->assertOk()
+            ->assertSee('class="post-cover"', false)
+            ->assertDontSee('story-reflective-closing-', false);
+    }
+
+    public function test_editorial_journey_preserves_authentic_photos_and_generated_art_is_decorative(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('id="journey-curiosity"', false)
+            ->assertSee('id="journey-building"', false)
+            ->assertSee('id="journey-business"', false)
+            ->assertSee('id="journey-sharing"', false)
+            ->assertSee('id="journey-impact"', false)
+            ->assertSee('editorial-continuous-thread-400.webp', false)
+            ->assertSee('story-saiffil-whizkid-1989-v1-', false)
+            ->assertSee('profile-charcoalgrey-', false);
+
+        $this->get('/build')
+            ->assertOk()
+            ->assertSee('editorial-blueprint-study-400.webp', false);
+
+        foreach (['editorial-continuous-thread', 'editorial-blueprint-study'] as $name) {
+            $this->assertFileExists(public_path('assets/img/opt/'.$name.'-400.webp'));
+        }
+    }
+
     public function test_home_recognition_renders_with_letter_link(): void
     {
         $this->get('/')

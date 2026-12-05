@@ -12,8 +12,8 @@
                     <a class="btn btn--ghost" href="#shapes">How engagements work</a>
                 </div>
             </div>
-            <div class="phero__media">
-                <x-photo name="work-executive-workshop" alt="Saiffil working through a problem with a team around a table"
+            <div class="phero__media phero__media--portrait">
+                <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" />
             </div>
         </div>
