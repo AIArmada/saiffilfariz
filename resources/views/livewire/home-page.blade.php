@@ -1,9 +1,9 @@
 <div>
-    <section class="hero hero--identity">
+    <section class="hero hero--identity" aria-labelledby="identity-title">
         <div class="wrap identity-hero">
             <div class="identity-hero__copy">
                 <p class="label identity-hero__eyebrow">Programmer / Entrepreneur / Educator / Creator</p>
-                <h1>Saiffil<br>Fariz<span>.</span></h1>
+                <h1 id="identity-title">Saiffil<br>Fariz<span>.</span></h1>
                 <p class="identity-hero__statement">Different worlds.<br><em>One purpose.</em></p>
                 <p class="lede">I build technology, grow businesses, create meaningful experiences and share what I learn.</p>
                 <div class="hero__actions">
@@ -18,6 +18,8 @@
             </figure>
         </div>
     </section>
+
+    <x-editorial-journey />
 
     <section class="connection-rail" aria-label="Explore the five disciplines">
         <div class="wrap connection-rail__intro"><p>Five disciplines. One perspective.</p></div>

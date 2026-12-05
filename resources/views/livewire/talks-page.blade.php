@@ -6,11 +6,30 @@
             <div class="phero__copy">
                 <p class="phero__eyebrow">Ideas, shared in the room</p>
                 <h1>Speaking</h1>
+                <p class="editorial-subtitle">Share. Teach. <em>Empower.</em></p>
                 <p class="lede">A record of talks, workshops and panels for ministries, agencies, universities, companies and community groups. This archive lists {{ $total }} documented sessions, with photos and stories where available.</p>
             </div>
             <div class="phero__media phero__media--portrait">
                 <x-photo name="profile-brocadecladpresenter" alt="Saiffil presenting with a headset microphone"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
+            </div>
+        </div>
+    </section>
+
+    <section class="section editorial-learning" aria-labelledby="learning-path-title">
+        <div class="wrap">
+            <div class="head">
+                <div><p class="label accent">Ways to learn together</p><h2 id="learning-path-title">Make ideas useful.</h2></div>
+                <p class="body">Find the right format for your audience, from a single conversation to a practical team programme.</p>
+            </div>
+            <div class="editorial-learning__paths">
+                @foreach ([
+                    ['Keynotes & talks', 'Ideas made clear, relevant and memorable.', route('speaking-service').'#book'],
+                    ['Workshops', 'Hands-on practice around real situations.', route('speaking-service')],
+                    ['Learning programmes', 'Structured development for teams and individuals.', route('programmes')],
+                ] as $path)
+                    <a href="{{ $path[2] }}"><span class="label">0{{ $loop->iteration }}</span><h3>{{ $path[0] }}</h3><p>{{ $path[1] }}</p><span class="link">Explore <span aria-hidden="true">↗</span></span></a>
+                @endforeach
             </div>
         </div>
     </section>

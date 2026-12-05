@@ -25,12 +25,13 @@
             <div class="phero__copy">
                 <p class="phero__eyebrow">Notes from a connected world</p>
                 <h1>Ideas</h1>
+                <p class="editorial-subtitle">Thoughts, lessons and <em>observations.</em></p>
                 <p class="lede">How I think and teach across software, business, learning and creative work. Explore practical notes across five connected topics, alongside talks and workshops in the Speaking archive.</p>
                 <p class="small"><a class="link" href="{{ route('speaking') }}">Browse talks, workshops and panels</a></p>
             </div>
             <div class="phero__media phero__media--portrait">
-                <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
-                         sizes="(max-width: 900px) 100vw, 50vw" :eager="true" />
+                <x-photo name="editorial-fieldnotes-v1" alt="Illustration of pages unfolding into a ribbon"
+                         sizes="(max-width: 900px) 100vw, 35vw" :eager="true" />
             </div>
         </div>
     </section>

@@ -1,7 +1,7 @@
 <x-slot:description>Music, websites, films and experiments by Saiffil Fariz. Listen to Kita Bersama and explore the connected creative and software work behind Konsert KITA.</x-slot:description>
 
 <div class="creations-page">
-    <section class="creations-opening">
+    <section class="creations-opening editorial-work-opening">
         <div class="wrap creations-opening__inner">
             <div><p class="creation-context">Creations by Saiffil Fariz</p><h1>Ideas made<br>tangible.</h1></div>
             <div class="creations-opening__note">
@@ -11,6 +11,14 @@
             </div>
         </div>
         <div class="wrap creations-opening__line"><span>For a brief.</span><span>For a cause.</span><span>For the joy of it.</span></div>
+        <div class="wrap work-preview-strip" aria-label="Three selected digital projects">
+            @foreach (array_slice(config('site.creations.websites'), 0, 3) as $project)
+                <a href="{{ route('creation', $project['slug']) }}" class="work-preview-strip__item">
+                    <img src="{{ asset($project['image']) }}" alt="" width="1200" height="850" loading="lazy" decoding="async">
+                    <span><b>{{ $project['name'] }}</b><span aria-hidden="true">↗</span></span>
+                </a>
+            @endforeach
+        </div>
     </section>
 
     <section class="section creations-gallery" id="creation-gallery" aria-label="Explore creations" data-creation-gallery>

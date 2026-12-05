@@ -6,7 +6,8 @@
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">Tell me what you are trying to make possible.</p>
-                <h1>Let’s talk</h1>
+                <h1>Let’s talk.</h1>
+                <p class="editorial-subtitle">Good work starts with a <em>conversation.</em></p>
                 <p class="lede">You do not need a perfect brief. Start with the people, the problem and the outcome you want. Help your people understand AI, improve the way your team works, build a useful product or bring a creative idea to life.</p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="#intents">Start with your intent</a>
@@ -34,6 +35,7 @@
                     ['Explore a partnership', 'A creative collaboration, media project or something neither of us has named yet.', null, 'enquire', 'Enquire below'],
                 ] as $path)
                     <article class="card card--flat">
+                        <p class="label intent-index">0{{ $loop->iteration }}</p>
                         <h3>{{ $path[0] }}</h3>
                         <p>{{ $path[1] }}</p>
                         <div class="card__foot" style="border-top:0;padding-top:0">

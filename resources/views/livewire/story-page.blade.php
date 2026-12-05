@@ -1,16 +1,32 @@
 <x-slot:description>Meet Saiffil Fariz: programmer, speaker, educator and creator connecting AI, business and people through software, learning, music and film.</x-slot:description>
 
 <div>
-    <section class="phero">
+    <section class="phero phero--life">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">A story that starts in 1989</p>
                 <h1>My story.</h1>
                 <p class="lede">I am curious about how things work and stubborn about making them useful. My first contact with technology was a VTech Talking WhizKid in 1989. I went online in 1996. Today, I connect AI, business and people through the software and creative work I make, the rooms I teach in and the teams I work with.</p>
             </div>
-            <div class="phero__media phero__media--portrait">
+            <div class="phero__media phero__media--portrait life-portrait">
                 <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
                          sizes="(max-width: 720px) min(90vw, 440px), 440px" :eager="true" />
+            </div>
+        </div>
+    </section>
+
+    <section class="life-prologue" aria-label="The beginning of the story">
+        <div class="wrap life-prologue__inner">
+            <figure class="life-prologue__photo">
+                <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil with his Talking WhizKid in 1989" sizes="(max-width: 720px) 100vw, 42vw" />
+                <figcaption>From the personal archive · 1989</figcaption>
+            </figure>
+            <div class="life-prologue__copy">
+                <p class="label">The first chapter</p>
+                <p class="life-prologue__year" aria-hidden="true">1989.</p>
+                <h2>Curiosity came first.</h2>
+                <p class="body">Long before the businesses, the software and the rooms full of learners, there was a small computer and a lot of questions.</p>
+                <a class="link" href="#first-contact">Read the story <span aria-hidden="true">↓</span></a>
             </div>
         </div>
     </section>
