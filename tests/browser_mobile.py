@@ -29,7 +29,7 @@ def visit(page, label, width, height):
     if label == "creations":
         assert page.locator(".v3-work-hero-proof img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label.startswith("pillar-"):
-        assert page.locator(".v3-discipline-media img").evaluate("(img) => img.complete && img.naturalWidth > 0")
+        assert page.locator(".phero .v3-discipline-media img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label == "home":
         primary = page.locator(".hero__primary").bounding_box()
         secondary = page.locator(".hero__secondary").bounding_box()
