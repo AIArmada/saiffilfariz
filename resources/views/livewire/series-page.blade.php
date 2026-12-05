@@ -2,6 +2,7 @@
 <x-slot:description>{{ $series['lede'] }}</x-slot:description>
 
 @php
+    $heroPoster = $series['episodes']->first(fn ($episode) => $episode['src'] !== null);
     $facetUrl = function (string $key, string $value) use ($series, $year, $theme) {
         $query = array_filter(['year' => $year, 'theme' => $theme]);
 
@@ -15,8 +16,8 @@
     };
 @endphp
 
-<div>
-    <section class="phero phero--plain">
+<div class="v3-page v3-page--series">
+    <section class="phero v3-series-hero">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <a class="crumb" href="{{ route('speaking') }}">
@@ -24,7 +25,17 @@
                 </a>
                 <h1>{{ $series['name'] }}</h1>
                 <p class="lede">{{ $series['lede'] }}</p>
+                <a class="btn btn--ghost v3-series-hero__link" href="#wall">Explore the original posters <span aria-hidden="true">↓</span></a>
             </div>
+            @if ($heroPoster)
+                <figure class="v3-series-hero__poster">
+                    <picture>
+                        <source type="image/webp" srcset="{{ $heroPoster['srcset'] }}" sizes="(max-width: 720px) 70vw, 320px">
+                        <img src="{{ $heroPoster['src'] }}" alt="{{ $heroPoster['alt'] }}" width="{{ $heroPoster['width'] }}" height="{{ $heroPoster['height'] }}" fetchpriority="high" decoding="async">
+                    </picture>
+                    <figcaption>{{ $heroPoster['date_label'] }} · From the original series archive</figcaption>
+                </figure>
+            @endif
         </div>
     </section>
 

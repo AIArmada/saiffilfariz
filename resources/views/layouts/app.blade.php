@@ -27,6 +27,21 @@
     <link rel="preload" href="{{ asset('fonts/playfair-display-400-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
 
+    @php
+        $heroAtmosphere = match (request()->route()?->getName()) {
+            'story', 'series' => 'archive',
+            'creations' => 'studio',
+            'speaking', 'speaking-service' => 'stage',
+            'work' => 'conversation',
+            'build' => 'systems',
+            'consulting' => 'strategy',
+            'programmes' => 'learning',
+            default => null,
+        };
+    @endphp
+    @if ($heroAtmosphere !== null)
+        <link rel="preload" as="image" type="image/svg+xml" href="{{ asset('images/identity/hero-'.$heroAtmosphere.'.svg') }}" fetchpriority="high">
+    @endif
     @vite(['resources/css/site.css', 'resources/css/approved-v3.css', 'resources/js/app.js'], 'app')
     @livewireStyles
     <noscript><style>
@@ -35,11 +50,12 @@
         @media (max-width:900px){
             .site-header--v3 .burger{display:none}
             .mobile-fallback{display:block}
-            body[data-hero-header="standard"] main{padding-top:0}
+            body[data-hero-header="standard"]{--page-header-clearance:0px}
             body[data-hero-header="overlay"] .v3-page--home .hero--connected{--home-hero-header:0px}
             body[data-hero-header="overlay"] .v3-page--home .hero--connected .hero__inner{padding-top:8px}
         }
-    </style></noscript></head>
+    </style></noscript>
+</head>
 <body data-menu="closed" data-hero-header="{{ request()->routeIs('home') ? 'overlay' : 'standard' }}">
     <a class="skip" href="#main">Skip to content</a>
 
