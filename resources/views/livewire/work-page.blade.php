@@ -87,7 +87,7 @@
 
     <section class="band">
         <div class="band__media">
-            <x-photo name="work-training-room" alt="A training room mid-workshop"
+            <x-photo name="talk-matrade-celik-ai-2026-08" alt="MATRADE AI literacy engagement photograph"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">

@@ -1,10 +1,10 @@
 <div class="v3-page v3-page--home">
     <section class="hero hero--connected">
         <div class="hero__visual v3-home-art" aria-hidden="true">
-            <x-photo name="purpose-mountain" alt="" sizes="100vw" :eager="true" />
+            <x-photo name="editorial-confluence-v1" alt="" sizes="100vw" :eager="true" />
         </div>
-        <div class="v3-home-portrait" aria-hidden="true">
-            <x-photo name="home-editorial-portrait" alt="" sizes="(max-width: 720px) 75vw, 44vw" :eager="true" />
+        <div class="v3-home-portrait">
+            <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit" sizes="(max-width: 720px) 75vw, 44vw" :eager="true" />
         </div>
         <div class="wrap hero__inner">
             <div class="hero__copy">
@@ -125,7 +125,7 @@
 
     <section class="band section--paper">
         <div class="band__media">
-            <x-photo name="home-beach" alt="Two boys running through the sea at sunset"
+            <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil with his Talking WhizKid in 1989"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">
@@ -201,8 +201,7 @@
             @if ($featured)
                 <article class="card card--feature">
                     <div class="card__media">
-                        <x-photo :name="$featured->image ?? 'purpose-mountain'" :alt="$featured->title"
-                                 sizes="(max-width: 900px) 100vw, 50vw" />
+                        <x-post-cover :post="$featured" sizes="(max-width: 900px) 100vw, 50vw" />
                     </div>
                     <div class="card__body">
                         <div class="tag-row">

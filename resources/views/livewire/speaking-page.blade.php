@@ -14,7 +14,7 @@
                 </div>
             </div>
             <div class="phero__media">
-                <x-photo name="work-large-audience" alt="Saiffil Fariz on stage in front of a full hall"
+                <x-photo name="talk-jdn-ai-evolution-posdigicert" alt="AI Evolution Program engagement photograph"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" />
             </div>
         </div>
