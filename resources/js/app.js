@@ -6,17 +6,27 @@ let lockedScroll = 0;
 
 {
   const header = document.querySelector('.site-header--v3');
+  const portrait = document.querySelector('.v3-home-portrait');
   const revealHeader = () => {
     document.body.dataset.headerRevealed = 'true';
     window.removeEventListener('scroll', revealOnScroll);
+    window.removeEventListener('resize', revealOnScroll);
     header?.removeEventListener('focusin', revealHeader);
     window.removeEventListener('pageshow', revealOnScroll);
   };
   const revealOnScroll = () => {
-    if (window.scrollY > 0) revealHeader();
+    if (window.scrollY <= 0) return;
+
+    let threshold = Math.min(240, Math.max(120, window.innerHeight * 0.25));
+    if (portrait && getComputedStyle(portrait).position === 'relative') {
+      threshold = Math.max(threshold, portrait.getBoundingClientRect().bottom + window.scrollY);
+    }
+    const availableScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= Math.ceil(Math.min(threshold, availableScroll))) revealHeader();
   };
 
   window.addEventListener('scroll', revealOnScroll, { passive: true });
+  window.addEventListener('resize', revealOnScroll, { passive: true });
   window.addEventListener('pageshow', revealOnScroll);
   header?.addEventListener('focusin', revealHeader);
   revealOnScroll();

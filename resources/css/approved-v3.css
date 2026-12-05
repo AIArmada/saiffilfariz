@@ -633,7 +633,7 @@ body[data-menu="open"] .site-header--v3 .burger { display: flex; }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-header--v3 {
-    transition: transform .22s ease, opacity .22s ease;
+    transition: transform .65s cubic-bezier(.4,0,.2,1), opacity .65s cubic-bezier(.4,0,.2,1);
   }
 }
 body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:focus-within) {
