@@ -13,11 +13,11 @@ class ApprovedEditorialDesignTest extends TestCase
     {
         $pages = [
             '/' => ['v3-page--home', 'Different worlds.'],
-            '/story' => ['v3-page--story', 'A curious mind, through different chapters of life.'],
-            '/creations' => ['v3-page--work', 'Ideas into'],
-            '/speaking' => ['v3-page--speaking', 'Share. Teach.'],
-            '/ideas' => ['v3-page--ideas', 'Thoughts, lessons and'],
-            '/work' => ['v3-page--contact', 'Let’s build something useful together.'],
+            '/story' => ['v3-page--story', 'It all began'],
+            '/creations' => ['v3-page--work', 'From imagination'],
+            '/speaking' => ['v3-page--speaking', 'Knowledge is meant'],
+            '/ideas' => ['v3-page--ideas', 'Always a student.'],
+            '/work' => ['v3-page--contact', 'Good things begin'],
         ];
 
         foreach ($pages as $path => [$pageClass, $headline]) {
@@ -48,6 +48,12 @@ class ApprovedEditorialDesignTest extends TestCase
             ->assertOk()
             ->assertSee('v3-journey__steps', false)
             ->assertSee('v3-pillars__grid', false)
+            ->assertSee('discipline-code.svg', false)
+            ->assertSee('discipline-character.svg', false)
+            ->assertSee('journey-curiosity', false)
+            ->assertSee('journey-purpose', false)
+            ->assertSee('proof-airasia-cellmaxx-tarmac-', false)
+            ->assertSee('images/identity/monogram.svg', false)
             ->assertSee('v3-home-portrait', false)
             ->assertSee('profile-charcoalgrey-', false)
             ->assertDontSee('home-editorial-portrait-', false)

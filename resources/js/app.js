@@ -138,22 +138,6 @@ if (creationGallery) {
   });
 }
 
-/* Quote slider: manual, one voice at a time. */
-document.querySelectorAll('[data-quote-slider]').forEach((slider) => {
-  const slides = [...slider.querySelectorAll('[data-quote-slide]')];
-  const status = slider.querySelector('[data-quote-status]');
-  let current = 0;
-
-  const show = (index) => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.hidden = i !== current; });
-    if (status) status.textContent = `${current + 1} of ${slides.length}`;
-  };
-
-  slider.querySelector('[data-quote-prev]')?.addEventListener('click', () => show(current - 1));
-  slider.querySelector('[data-quote-next]')?.addEventListener('click', () => show(current + 1));
-});
-
 /* Zoom dialog: click any proof-gallery or story-proof photo to enlarge. */
 (function () {
   const dialog = document.querySelector('[data-zoom-dialog]');
@@ -280,4 +264,21 @@ document.querySelectorAll('[data-project-experience]').forEach((experience) => {
       }
     });
   }
+});
+
+// The reading index follows the currently visible chapter; native anchors remain usable.
+document.querySelectorAll('[data-cinematic-journey]').forEach((journey) => {
+  const links = [...journey.querySelectorAll('.v3-journey__index a')];
+  const chapters = [...journey.querySelectorAll('[data-journey-chapter]')];
+  if (!('IntersectionObserver' in window)) return;
+  const activate = (id) => links.forEach((link) => {
+    if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  links.forEach((link) => link.addEventListener('click', () => activate(link.hash.slice(1))));
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting);
+    if (visible.length) activate(visible[visible.length - 1].target.id);
+  }, { rootMargin: '-20% 0px -50% 0px' });
+  chapters.forEach((chapter) => observer.observe(chapter));
 });

@@ -57,6 +57,15 @@ def verify(page, label, route, size):
         page.screenshot(path=str(OUTPUT / f"{label}-{size}.png"), full_page=True, animations="disabled")
         if label in ("home", "story", "creations", "speaking", "ideas", "work"):
             page.screenshot(path=str(OUTPUT / f"{label}-{size}-hero.png"), animations="disabled")
+    if label in ("home", "story"):
+        section = "journey" if label == "home" else "documentary"
+        assert page.locator("[data-journey-chapter]").count() == (5 if label == "home" else 6)
+        link = page.locator(f"#{section} .v3-journey__index a").nth(2)
+        link.click()
+        expect(link).to_have_attribute("aria-current", "location")
+        if size in ("desktop", "mobile"):
+            page.screenshot(path=str(OUTPUT / f"{section}-{size}.png"), animations="disabled")
+        page.evaluate("window.scrollTo(0, 0)")
     if label == "home" and size != "desktop":
         button = page.locator("[data-burger]")
         button.click()
@@ -68,6 +77,42 @@ def verify(page, label, route, size):
         expect(button).to_have_attribute("aria-expanded", "false")
         expect(page.locator("#mobile-nav")).not_to_be_visible()
     assert not errors, f"{label}: browser errors {errors}"
+
+
+def verify_interactions(browser):
+    context = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
+    page = context.new_page()
+    assert page.goto(BASE + "/").ok
+    assert page.locator("[data-journey-chapter]").count() == 5
+    if page.evaluate("CSS.supports('animation-timeline: view()')"):
+        assert page.locator(".v3-journey__photo img").first.evaluate("(img) => getComputedStyle(img).animationName") == "v3-documentary-arrival"
+    assert page.goto(BASE + "/creations").ok
+    page.locator('[data-creation-filter="music"]').click()
+    assert page.locator("#konsert-kita").is_visible()
+    assert not page.locator(".creation-web").first.is_visible()
+    page.locator('[data-creation-filter="web"]').click()
+    assert page.locator(".creation-web").first.is_visible()
+    assert page.goto(BASE + "/creations/nusavue").ok
+    buttons = page.locator("[data-experience-step]")
+    buttons.first.click()
+    expect(buttons.first).to_have_attribute("aria-pressed", "true")
+    page.locator('[data-experience-panel="0"] [data-experience-zoom]').click()
+    expect(page.locator("[data-experience-dialog]")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("[data-experience-dialog]")).not_to_be_visible()
+    context.close()
+
+    context = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    page = context.new_page()
+    assert page.goto(BASE + "/").ok
+    assert page.locator("[data-journey-chapter]").count() == 5
+    for chapter in page.locator("[data-journey-chapter]").all():
+        assert chapter.is_visible()
+    assert page.goto(BASE + "/creations").ok
+    for project in page.locator(".creation-web").all():
+        assert project.is_visible()
+    context.close()
+    print("PASS progressive enhancement, motion and project interactions", flush=True)
 
 
 def main():
@@ -84,6 +129,7 @@ def main():
                 finally:
                     page.close()
             context.close()
+        verify_interactions(browser)
         browser.close()
 
 

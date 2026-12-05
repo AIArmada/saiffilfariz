@@ -25,14 +25,14 @@
             <div class="phero__copy">
                 <p class="phero__eyebrow">Notes from a connected world</p>
                 <h1>Ideas</h1>
-                <h2 class="v3-hero-subtitle">Thoughts, lessons and <em>observations.</em></h2>
-                <p class="lede">A collection of ideas, lessons and real experiences from building technology, running businesses, teaching, creating and living. Not just theory — things I have tried and learned.</p>
+                <p class="v3-hero-subtitle">Always a student.<br><em>Never done learning.</em></p>
+                <p class="lede">Notes from the things I have tried, the questions I keep coming back to and the lessons I would want to pass on. Read them in any order.</p>
                 <p class="small"><a class="link" href="{{ route('speaking') }}">Browse talks, workshops and panels</a></p>
             </div>
-            <div class="phero__media phero__media--wide">
+            <figure class="phero__media phero__media--wide v3-journal-art">
                 <x-photo name="editorial-fieldnotes-v1" alt="Gold-edged pages unfolding into a flowing metallic ribbon"
                          sizes="(max-width: 900px) 100vw, 50vw" :eager="true" />
-            </div>
+            </figure>
         </div>
     </section>
 
@@ -55,7 +55,7 @@
         </section>
         @endif
 
-        <nav class="filters">
+        <nav class="filters" aria-label="Filter ideas">
             <div class="filters__row">
                 <span class="label">Topic</span>
                 <a class="chip {{ $pillar === '' ? 'chip--on' : '' }}"
@@ -135,8 +135,8 @@
             <div class="grid grid--5">
                 @foreach (config('site.pillars') as $item)
                     <a class="topic-card" href="{{ route('pillar', $item['slug']) }}">
-                        <div class="topic-card__media">
-                            <x-photo :name="$item['image']" :alt="$item['name']" sizes="(max-width: 620px) 50vw, 20vw" />
+                        <div class="topic-card__media v3-discipline-media">
+                            <x-discipline-art :topic="$item['slug']" />
                         </div>
                         <h3>{{ $item['name'] }}</h3>
                         <p>{{ $item['line'] }}</p>

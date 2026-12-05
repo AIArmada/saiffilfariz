@@ -1,7 +1,7 @@
 <x-slot:title>{{ $shelf['name'] }} · Ideas | Saiffil Fariz</x-slot:title>
 <x-slot:description>{{ $shelf['blurb'] }}</x-slot:description>
 
-<div>
+<div class="v3-page v3-page--topic">
     <section class="phero">
         <div class="wrap phero__inner">
             <div class="phero__copy">
@@ -10,9 +10,8 @@
                 <p class="lede">{{ $shelf['blurb'] }}</p>
                 <p class="small topic-count">{{ $posts->count() }} {{ Str::plural('piece', $posts->count()) }} on this topic.</p>
             </div>
-            <div class="phero__media">
-                <x-photo :name="$shelf['image']" :alt="$shelf['name']"
-                         sizes="(max-width: 900px) 100vw, 44vw" :eager="true" />
+            <div class="phero__media phero__media--wide v3-discipline-media">
+                <img class="v3-pillar__art" src="{{ asset('images/identity/discipline-'.$shelf['slug'].'.svg') }}" width="480" height="340" alt="" fetchpriority="high" decoding="async">
             </div>
         </div>
     </section>
@@ -54,9 +53,8 @@
             <div class="grid grid--4">
                 @foreach ($others as $other)
                     <a class="card" href="{{ route('pillar', $other['slug']) }}">
-                        <div class="card__media">
-                            <x-photo :name="$other['image']" :alt="$other['name']"
-                                     sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 25vw" />
+                        <div class="card__media v3-discipline-media">
+                            <x-discipline-art :topic="$other['slug']" />
                         </div>
                         <div class="card__body">
                             <h3>{{ $other['name'] }}</h3>
