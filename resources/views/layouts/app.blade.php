@@ -29,7 +29,7 @@
 
     @vite(['resources/css/site.css', 'resources/css/approved-v3.css', 'resources/js/app.js'], 'app')
     @livewireStyles
-    <noscript><style>@media (max-width:900px){.site-header--v3 .burger{display:none}.mobile-fallback{display:block}body[data-hero-header="standard"] main{padding-top:0}body[data-hero-header="overlay"] .v3-page--home .hero--connected .hero__inner{padding-top:24px}}</style></noscript>
+    <noscript><style>@media (max-width:900px){.site-header--v3 .burger{display:none}.mobile-fallback{display:block}body[data-hero-header="standard"] main{padding-top:0}body[data-hero-header="overlay"] .v3-page--home .hero--connected{--home-hero-header:0px}body[data-hero-header="overlay"] .v3-page--home .hero--connected .hero__inner{padding-top:8px}}</style></noscript>
 </head>
 <body data-menu="closed" data-hero-header="{{ request()->routeIs('home') ? 'overlay' : 'standard' }}">
     <a class="skip" href="#main">Skip to content</a>

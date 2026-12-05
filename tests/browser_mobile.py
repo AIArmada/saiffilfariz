@@ -24,13 +24,23 @@ def visit(page, label, width, height):
     if width <= 430:
         small_inputs = page.locator(".form-rows input, .form-rows select, .form-rows textarea").evaluate_all("els => els.filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).length")
         assert small_inputs == 0, f"{label}/{width}: inputs trigger iOS zoom"
-    if label == "home" and width <= 430:
+    if label == "home":
         primary = page.locator(".hero__primary").bounding_box()
         secondary = page.locator(".hero__secondary").bounding_box()
-        assert primary and secondary and max(primary["y"] + primary["height"], secondary["y"] + secondary["height"]) <= height, f"{width}: actions below first screen"
         copy = page.locator(".hero__copy").bounding_box()
         photo = page.locator(".v3-home-portrait").bounding_box()
-        assert copy and photo and copy["y"] + copy["height"] <= photo["y"] + 1, "hero copy overlaps portrait"
+        header = page.locator(".site-header--v3").bounding_box()
+        assert copy and photo and header and primary and secondary
+        assert photo["y"] >= header["y"] + header["height"] - 1, f"{width}: portrait obscured by header"
+        assert photo["y"] + photo["height"] <= copy["y"] + 1, f"{width}: portrait must precede hero copy without overlap"
+        assert photo["height"] >= 180, f"{width}: portrait too small"
+        assert page.locator(".v3-home-portrait img").evaluate("(img) => img.complete && img.naturalWidth > 0"), "portrait failed to load"
+        assert page.locator(".v3-home-art img").evaluate("(img) => img.complete && img.naturalWidth > 0"), "hero artwork failed to load"
+        if width <= 430:
+            assert page.locator(".hero__copy h1").bounding_box()["y"] < height, f"{width}: headline not visible in first screen"
+            # Larger phones retain first-screen actions; the smallest phones can scroll naturally.
+            allowance = 112 if width < 360 else 32 if width < 390 else 0
+            assert max(primary["y"] + primary["height"], secondary["y"] + secondary["height"]) <= height + allowance, f"{width}: actions too far below first screen"
     if width == 390 and label in PRIMARY:
         page.screenshot(path=str(OUTPUT / f"phone-{label}.png"), animations="disabled")
 

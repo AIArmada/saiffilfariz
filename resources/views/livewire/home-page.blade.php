@@ -4,7 +4,7 @@
             <x-photo name="editorial-confluence-v1" alt="" sizes="100vw" :eager="true" />
         </div>
         <div class="v3-home-portrait">
-            <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit" sizes="(max-width: 720px) 60vw, 44vw" :eager="true" />
+            <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit" sizes="(max-width: 359px) 192px, (max-width: 500px) 68vw, (max-width: 720px) 340px, (max-width: 900px) and (orientation: landscape) and (max-height: 500px) 240px, 44vw" :eager="true" />
         </div>
         <div class="wrap hero__inner">
             <div class="hero__copy">
