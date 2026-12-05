@@ -1229,3 +1229,12 @@ body[data-topic="character"] .phero--topic { background: #F5E9DF; --accent: #754
     @keyframes editorial-arrival { from { opacity: .72; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* Give landscape editorial artwork its own composition, not a portrait frame. */
+.phero--journal .phero__inner { grid-template-columns: minmax(0,1fr) minmax(0,.85fr); }
+.journal-art { min-width: 0; margin: 0; }
+.journal-art picture { display: block; overflow: hidden; }
+.journal-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.journal-art .caption { margin-top: 12px; }
+.phero__copy .editorial-subtitle + .lede { margin-top: 12px; }
+@media (max-width: 720px) { .phero--journal .phero__inner { grid-template-columns: minmax(0,1fr); } }

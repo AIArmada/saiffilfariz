@@ -29,10 +29,11 @@
                 <p class="lede">How I think and teach across software, business, learning and creative work. Explore practical notes across five connected topics, alongside talks and workshops in the Speaking archive.</p>
                 <p class="small"><a class="link" href="{{ route('speaking') }}">Browse talks, workshops and panels</a></p>
             </div>
-            <div class="phero__media phero__media--portrait">
+            <figure class="journal-art">
                 <x-photo name="editorial-fieldnotes-v1" alt="Illustration of pages unfolding into a ribbon"
-                         sizes="(max-width: 900px) 100vw, 35vw" :eager="true" />
-            </div>
+                         sizes="(max-width: 720px) 100vw, 42vw" :eager="true" />
+                <figcaption class="caption">Ideas in motion · conceptual illustration</figcaption>
+            </figure>
         </div>
     </section>
 
