@@ -12,7 +12,7 @@
                     <a class="btn btn--ghost" href="#details">See dates and prices</a>
                 </div>
             </div>
-            <div class="phero__media phero__media--wide">
+            <div class="phero__media phero__media--portrait">
                 <x-photo name="profile-mustardshirt" alt="Saiffil in a mustard shirt, ready to teach"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
             </div>
@@ -45,9 +45,11 @@
 
             @foreach ($programmes as $i => $programme)
                 <article class="prog">
-                    <div class="prog__media">
-                        <x-photo :name="$programme['image']" :alt="$programme['name']"
-                                 sizes="(max-width: 900px) 100vw, 40vw" />
+                    <div>
+                        <div class="prog__media">
+                            <x-photo :name="$programme['image']" alt="" sizes="(max-width: 900px) 100vw, 40vw" />
+                        </div>
+                        <p class="caption programme-image-caption">{{ $programme['image_caption'] }}</p>
                     </div>
                     <div class="prog__content">
                         <div class="prog__head">

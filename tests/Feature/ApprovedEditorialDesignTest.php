@@ -49,6 +49,9 @@ class ApprovedEditorialDesignTest extends TestCase
             ->assertSee('v3-journey__steps', false)
             ->assertSee('v3-pillars__grid', false)
             ->assertSee('v3-home-portrait', false)
+            ->assertSee('profile-charcoalgrey-', false)
+            ->assertDontSee('home-editorial-portrait-', false)
+            ->assertDontSee('home-beach-', false)
             ->assertDontSee('Aisyah Rahman')
             ->assertDontSee('Next programme')
             ->assertDontSee('Reserve a seat');
@@ -72,8 +75,8 @@ class ApprovedEditorialDesignTest extends TestCase
         );
 
         foreach ([
-            'purpose-mountain',
-            'home-editorial-portrait',
+            'editorial-confluence-v1',
+            'profile-bluevest',
             'story-saiffil-whizkid-1989-v1',
             'pillar-code',
             'profile-charcoalgrey',
