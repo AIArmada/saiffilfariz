@@ -419,3 +419,26 @@ body[data-menu="open"] .site-header--v3 .burger { display: flex; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Visible, readable form feedback on both light and dark panels. */
+.field > .field-error { color: #E9A78E; }
+#enquire .field > .field-error, .section--paper .field > .field-error, .section--journal .field > .field-error { color: #9A3123; }
+#enquire .input:focus, #enquire .select:focus, #enquire .textarea:focus { outline-color: #805414; }
+.v3-required-note { margin: 0 0 16px; }
+.v3-page--contact #intents .card:nth-child(n) { border-top-width: 1px; border-top-color: #BFA98C; }
+.v3-page--home .v3-journey__heading { max-height: calc(100vh - var(--header-h) - 56px); overflow: auto; }
+.v3-journey__index a[aria-current="location"] { text-decoration: underline; text-underline-offset: 4px; }
+.v3-journey__step:has(> .v3-journey__chapter-copy:only-child) { grid-template-columns: minmax(0,1fr); }
+.v3-journey__step:has(> .v3-journey__chapter-copy:only-child) .v3-journey__chapter-copy { max-width: 58ch; }
+.v3-page--story .phero__media--portrait { margin: 0; }
+.v3-page--speaking .phero__media--portrait { margin: 0; }
+@media (max-width: 980px) { .v3-page--home .v3-journey__heading { max-height: none; overflow: visible; } }
+@media (max-width: 720px) {
+  .site-header--v3 .header-home__mark { width: 30px; height: 30px; flex-basis: 30px; }
+  .v3-page--story .phero__media--portrait, .v3-page--speaking .phero__media--portrait { margin-inline: auto; }
+}
+
+.post-cover { position: relative; isolation: isolate; overflow: hidden; }
+.post-cover__graphic { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 60%; display: grid; align-items: center; opacity: .58; mask-image: linear-gradient(90deg,transparent 0%,#000 45%); }
+.post-cover__graphic img { width: 100%; height: 100%; object-fit: cover; }
+.post-cover__topic, .post-cover__mark, .post-cover__index { text-shadow: 0 1px 10px #0009; }

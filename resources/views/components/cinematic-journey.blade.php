@@ -29,7 +29,7 @@
                         <p>{{ $chapter['text'] }}</p>
                         <a class="link" href="{{ route($chapter['route']).$chapter['anchor'] }}">{{ $chapter['link'] }} <span aria-hidden="true">↗</span></a>
                     </div>
-                    @if (isset($chapter['photo']))
+                    @if (isset($chapter['photo']) && ! ($documentary && $chapter['key'] === 'curiosity'))
                         <figure class="v3-journey__photo">
                             <x-photo :name="$chapter['photo']" :alt="$chapter['alt']" sizes="(max-width: 720px) 100vw, 38vw" />
                             <figcaption>{{ $chapter['caption'] }}</figcaption>

@@ -86,7 +86,10 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/visual-qa"
           "$RUNNER_TEMP/visual-qa/bin/pip" install playwright==1.56.0
-          "$RUNNER_TEMP/visual-qa/bin/python" -m playwright install --with-deps chromium
+          "$RUNNER_TEMP/visual-qa/bin/python" -m playwright install --with-deps chromium firefox webkit
+          npm install --prefix "$RUNNER_TEMP/site-quality" --no-save --ignore-scripts axe-core@4.14.1 lighthouse@13.7.0
+          export AXE_PATH="$RUNNER_TEMP/site-quality/node_modules/axe-core/axe.min.js"
+          export LIGHTHOUSE_BIN="$RUNNER_TEMP/site-quality/node_modules/.bin/lighthouse"
           export DB_DATABASE="$RUNNER_TEMP/visual.sqlite"
           touch "$DB_DATABASE"
           php artisan migrate:fresh --seed --force
@@ -97,6 +100,7 @@ jobs:
             sleep 1
           done
           "$RUNNER_TEMP/visual-qa/bin/python" tests/browser_visual.py
+          "$RUNNER_TEMP/visual-qa/bin/python" tests/browser_quality.py
 
       - name: Upload page screenshots
         if: always()

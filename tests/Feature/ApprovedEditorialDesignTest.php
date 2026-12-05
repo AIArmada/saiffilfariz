@@ -72,6 +72,20 @@ class ApprovedEditorialDesignTest extends TestCase
             ->assertSee('Tell me about your idea.', false);
     }
 
+    public function test_custom_identity_artwork_is_complete(): void
+    {
+        foreach (['code', 'commerce', 'influence', 'education', 'character'] as $topic) {
+            $this->assertFileExists(public_path('images/identity/discipline-'.$topic.'.svg'));
+            $this->get('/pillars/'.$topic)
+                ->assertOk()
+                ->assertSee('discipline-'.$topic.'.svg', false);
+        }
+
+        foreach (['monogram', 'technical-grid', 'connections', 'archive-lines', 'stage-lines'] as $asset) {
+            $this->assertFileExists(public_path('images/identity/'.$asset.'.svg'));
+        }
+    }
+
     public function test_approved_artwork_keys_exist_in_optimized_asset_manifest(): void
     {
         $manifest = json_decode(

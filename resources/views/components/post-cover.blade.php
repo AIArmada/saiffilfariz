@@ -11,8 +11,9 @@
     <x-photo :name="$image" alt="" :sizes="$sizes" :eager="$eager" />
 @else
     <div class="post-cover" data-topic="{{ $post->pillar }}" aria-hidden="true">
-        <span class="post-cover__mark">SF / {{ $post->format }}</span>
+        <span class="post-cover__mark">{{ $post->format }} / FIELD NOTES</span>
+        <span class="post-cover__graphic"><x-discipline-art :topic="$post->pillar" /></span>
         <span class="post-cover__topic">{{ $post->pillarName() }}<span>.</span></span>
-        <span class="post-cover__index">Ideas &amp; field notes</span>
+        <span class="post-cover__index">{{ $post->dateLabel() }} · {{ $post->reading_time }} min</span>
     </div>
 @endif
