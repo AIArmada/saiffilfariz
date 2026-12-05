@@ -36,6 +36,7 @@ def verify(page, label, route, size):
     assert page.locator("link[rel=stylesheet][href*=approved-v3]").count() == 1, f"{label}: cinematic stylesheet not loaded"
     assert page.locator("main h1").count() == 1, f"{label}: missing or duplicate main heading"
     assert page.locator("main h1").is_visible(), f"{label}: hidden heading"
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{label}: horizontal overflow"
     if label == "home":
         art = page.locator(".v3-home-art")
@@ -49,10 +50,7 @@ def verify(page, label, route, size):
         assert copy and photo
         if size in ("mobile", "small"):
             assert photo["y"] + photo["height"] <= copy["y"] + 1, "mobile hero portrait must precede text"
-        if size != "desktop":
-            expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
         if size == "desktop":
-            expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
             assert photo["x"] > copy["x"], "desktop hero must retain its right-hand portrait"
             assert portrait.evaluate("(el) => getComputedStyle(el).position") == "absolute"
     if size in ("mobile", "small") and label in ("speaking", "work", "consulting", "programmes"):
@@ -81,9 +79,12 @@ def verify(page, label, route, size):
         if size in ("desktop", "mobile"):
             page.screenshot(path=str(OUTPUT / f"{section}-{size}.png"), animations="disabled")
         page.evaluate("window.scrollTo(0, 0)")
+    page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+    expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
+    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     if label == "home" and size != "desktop":
-        page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
-        expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
         button = page.locator("[data-burger]")
         button.click()
         expect(button).to_have_attribute("aria-expanded", "true")
@@ -100,6 +101,9 @@ def verify_interactions(browser):
     context = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
     page = context.new_page()
     assert page.goto(BASE + "/").ok
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
+    page.locator(".header-home").focus()
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     assert page.locator("[data-journey-chapter]").count() == 5
     if page.evaluate("CSS.supports('animation-timeline: view()')"):
         assert page.locator(".v3-journey__photo img").first.evaluate("(img) => getComputedStyle(img).animationName") == "v3-documentary-arrival"
