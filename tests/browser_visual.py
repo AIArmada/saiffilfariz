@@ -24,7 +24,7 @@ ROUTES = {
         "code", "commerce", "influence", "education", "character"
     )},
 }
-SIZES = {"desktop": (1440, 900), "tablet": (768, 1024), "mobile": (390, 844), "small": (320, 720)}
+SIZES = {"small": (320, 720), "mobile": (390, 844), "tablet": (768, 1024), "desktop": (1440, 900)}
 
 
 def verify(page, label, route, size):

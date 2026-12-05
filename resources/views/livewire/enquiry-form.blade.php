@@ -42,6 +42,7 @@
         </p>
     @else
         <form wire:submit="submit" aria-label="{{ $label }}" novalidate>
+          <noscript><p class="form-note">To send an enquiry without JavaScript, <a class="link" href="mailto:{{ config('site.contact.email') }}">email me directly</a>.</p></noscript>
           <p class="form-note v3-required-note">Fields marked * are required.</p>
           <div class="form-rows">
             @if ($showIntentPicker)
@@ -64,7 +65,7 @@
 
                 <label class="field">
                     <span>Email <span aria-hidden="true">*</span></span>
-                    <input class="input" type="email" wire:model="email" autocomplete="email"
+                    <input class="input" type="email" wire:model="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"
                            required @error('email') aria-invalid="true" aria-describedby="{{ $fieldPrefix }}-email-error" @enderror>
                     @error('email') <span class="field-error" id="{{ $fieldPrefix }}-email-error" role="alert">{{ $message }}</span> @enderror
                 </label>
@@ -94,7 +95,7 @@
             </label>
           </div>
 
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px">
+            <div class="enquiry-actions">
                 <button class="btn btn--primary" type="submit" wire:loading.attr="disabled">
                     <span wire:loading.remove wire:target="submit">Send enquiry <span aria-hidden="true">↗</span></span>
                     <span wire:loading wire:target="submit">Sending...</span>
