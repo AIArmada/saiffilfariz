@@ -33,7 +33,11 @@ def visit(page, label, width, height):
         assert page.locator(".v3-work-hero-proof img").evaluate("(img) => img.complete && img.naturalWidth > 0")
         action = page.locator(".creations-opening__note .btn").bounding_box()
         proof = page.locator(".v3-work-hero-proof").bounding_box()
-        assert action and proof and action["y"] + action["height"] <= proof["y"] + 1, "project preview displaces primary action on mobile"
+        assert action and proof
+        if width <= 720:
+            assert action["y"] + action["height"] <= proof["y"] + 1, "project preview displaces primary action on mobile"
+        else:
+            assert proof["x"] >= action["x"] + action["width"] - 1, "landscape project preview overlaps primary action"
     if label.startswith("pillar-"):
         assert page.locator(".phero .v3-discipline-media img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label == "home":
