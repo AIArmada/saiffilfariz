@@ -18,9 +18,18 @@ return [
     'positioning' => [
         'name' => 'Connected intelligence',
         'themes' => 'AI · Business · People',
-        'description' => 'Saiffil Fariz connects technology, business and people — turning complex ideas into things people can understand, use and grow with.',
-        'bio' => 'I connect technology, business and people through speaking, training, consulting, software and creative work — turning complex ideas into things people can understand, use and grow with.',
+        'description' => 'Saiffil Fariz — programmer, entrepreneur, educator and creator. Explore his journey, software, business, talks and field notes.',
+        'bio' => 'I write software, build businesses, make things and share what I learn. The work changes; the curiosity stays.',
         'promise' => 'Complexity made useful. Ideas turned into action. People kept at the centre.',
+    ],
+
+    'journey' => [
+        ['key' => 'curiosity', 'year' => '1989', 'title' => 'First contact', 'text' => 'A VTech Talking WhizKid was my first learning computer. Technology arrived before the internet.', 'photo' => 'story-saiffil-whizkid-1989-v1', 'alt' => 'Saiffil as a child with his Talking WhizKid in 1989', 'caption' => 'Personal archive · 1989', 'route' => 'story', 'anchor' => '#first-contact', 'link' => 'Where it began'],
+        ['key' => 'internet', 'year' => '1996', 'title' => 'Going online', 'text' => 'A dial-up connection in Shah Alam opened a different way to find information and connect with people.', 'route' => 'story', 'anchor' => '#first-contact', 'link' => 'Read the beginning'],
+        ['key' => 'building', 'year' => '2004', 'title' => 'Building', 'text' => 'Websites, servers and systems for clients. Work that had to keep running on Monday morning, not just look good in a demo.', 'project' => 'images/projects/ilmu360.jpg', 'alt' => 'ilmu360 event discovery website', 'caption' => 'A later project · ilmu360°', 'route' => 'build', 'anchor' => '', 'link' => 'See what I build today'],
+        ['key' => 'business', 'year' => '2012', 'title' => 'Business', 'text' => 'Running Maxxima taught me how customers, products, teams and technology fit together.', 'photo' => 'proof-cellmaxx-bus', 'alt' => 'CellMaxx-branded bus', 'caption' => 'From the CellMaxx campaign archive', 'route' => 'story', 'anchor' => '#business', 'link' => 'The business story'],
+        ['key' => 'sharing', 'year' => '2020', 'title' => 'Sharing', 'text' => 'Weekly live sessions led to more workshops and talks. Teaching remains one of my favourite ways to learn.', 'photo' => 'talk-jdn-ai-evolution-posdigicert', 'alt' => 'Photograph from the AI Evolution Program engagement', 'caption' => 'A later engagement · AI Evolution Program', 'route' => 'speaking', 'anchor' => '', 'link' => 'Explore the sessions'],
+        ['key' => 'purpose', 'year' => 'Today', 'title' => 'Connecting the pieces', 'text' => 'Software, business, learning and creative work. I keep exploring where they meet and what we can make together.', 'photo' => 'profile-bluevest', 'alt' => 'Saiffil Fariz in a blue vest', 'caption' => 'Saiffil Fariz', 'route' => 'work', 'anchor' => '#enquire', 'link' => 'Start a conversation'],
     ],
 
     'socials' => [

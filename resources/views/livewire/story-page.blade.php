@@ -5,13 +5,13 @@
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <p class="phero__eyebrow">A story that starts in 1989</p>
-                <h1>A curious mind, through different chapters of life.</h1>
-                <p class="lede">From a childhood curiosity about technology to building businesses, leading teams, learning and creating impact — this is the journey that shaped how I think and what I build today.</p>
+                <h1>It all began<br>with curiosity.</h1>
+                <p class="lede">In 1989, a small learning computer opened up a new world for me. The internet, software, business and teaching came later. I am still following the questions that machine started.</p>
             </div>
-            <div class="phero__media phero__media--portrait">
+            <figure class="phero__media phero__media--portrait">
                 <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil with the VTech Talking WhizKid"
                          sizes="(max-width: 720px) 90vw, 45vw" :eager="true" />
-            </div>
+            </figure>
         </div>
     </section>
 
@@ -38,18 +38,10 @@
 
     <section class="section" id="first-contact">
         <div class="wrap split">
-            <div class="origin-archive">
-                <figure class="origin-photo origin-photo--personal">
-                    <div class="origin-photo__image">
-                        <x-photo name="story-saiffil-whizkid-1989-v1"
-                                 alt="Saiffil Fariz as a young boy sitting on the floor with a VTech Talking WhizKid, 1989"
-                                 sizes="(max-width: 720px) 100vw, 552px" />
-                    </div>
-                    <figcaption class="caption">
-                        Saiffil with the Talking WhizKid, 1989. The actual machine from this story.
-                        Personal photograph.
-                    </figcaption>
-                </figure>
+            <div class="v3-origin-year">
+                <p class="label">Chapter 01 / The beginning</p>
+                <p class="v3-origin-year__number" aria-hidden="true">1989.</p>
+                <p>Before the internet.<br>Before the business.<br>Before the work.</p>
             </div>
             <div class="stack">
                 <p class="label accent">1989 · The first encounter</p>
@@ -82,29 +74,7 @@
         </div>
     </section>
 
-    <section class="section section--muted">
-        <div class="wrap">
-            <div class="head head--wide">
-                <h2>The short history</h2>
-            </div>
-            <div class="timeline timeline--six">
-                @foreach ([
-                    ['1989', 'First contact', 'A VTech Talking WhizKid was my first encounter with technology. A learning computer came before the internet.'],
-                    ['1996', 'Going online', 'My first internet connection, on dial-up in Shah Alam. A new way to find information and connect with people.'],
-                    ['2004', 'Building', 'Websites, servers and systems for clients. Work that had to keep running on Monday morning, not just look good in a demo.'],
-                    ['2012', 'Business', 'Running Maxxima, the company behind CellMaxx. I learned where money and time actually go in a small team. <a class="link link--inline" href="#business">See what that built ↓</a>'],
-                    ["2020", "Teaching", "Weekly live sessions, workshops and guest lectures. A lot of it for people who had been told technology was not for them. <a class=\"link link--inline\" href=\"" . route('speaking') . "\">Browse the sessions →</a>"],
-                    ['Today', 'Connecting the pieces', 'AI, business and people, brought together through talks, programmes, consulting and software development. The work starts with what someone needs to learn, build or get done.'],
-                ] as $chapter)
-                    <div class="timeline__item">
-                        <b>{{ $chapter[0] }}</b>
-                        <h3>{{ $chapter[1] }}</h3>
-                        <p>{!! $chapter[2] !!}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-cinematic-journey :documentary="true" />
 
     <section class="section" id="business" data-reveal>
         <div class="wrap split">

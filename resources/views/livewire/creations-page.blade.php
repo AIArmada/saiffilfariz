@@ -2,14 +2,12 @@
 
 <div class="creations-page v3-page v3-page--work">
     <section class="creations-opening">
-        <div class="v3-work-hero-art" aria-hidden="true">
-            <x-photo name="pillar-code" alt="" sizes="(max-width: 720px) 90vw, 48vw" :eager="true" />
-        </div>
+        <div class="v3-work-hero-art" aria-hidden="true"></div>
         <div class="wrap creations-opening__inner">
-            <div><p class="creation-context">Technology · Business · Creativity · People</p><h1>Ideas into<br>real impact.</h1></div>
+            <div><p class="creation-context">Technology · Business · Creativity · People</p><h1>From imagination<br>to reality.</h1></div>
             <div class="creations-opening__note">
-                <p class="lede">A collection of platforms, businesses, creative work and experiments — each an attempt to make something useful for real people.</p>
-                <p>Different worlds, one common thread: understanding a problem, creating a thoughtful solution and learning from what happens next.</p>
+                <p class="lede">Some of these projects began with a client's brief. Others started with a question I wanted to answer, a song I wanted to make or a problem I could not leave alone.</p>
+                <p>Explore the finished work, the thinking behind it and the pieces of the experience you do not usually get to see.</p>
                 <a class="btn btn--primary" href="{{ route('creation', 'nusavue') }}#inside-experience">Explore Nusavue’s ticketing experience</a>
             </div>
         </div>
@@ -33,7 +31,7 @@
             </div>
 
             <div class="creation-web-heading" id="websites" data-creation-formats="web">
-                <h2>Built to be explored.</h2>
+                <h2>Four different briefs. Four ways to solve them.</h2>
                 <p class="body">Different audiences, different needs. Explore each website and the purpose behind it.</p>
                 <a class="link" href="{{ route('build') }}">Want something like this built?</a>
             </div>
@@ -41,10 +39,10 @@
                 @foreach (config('site.creations.websites') as $creation)
                     <article class="creation-web" id="{{ $creation['slug'] }}" data-creation data-creation-formats="web" wire:key="creation-{{ $creation['slug'] }}">
                         <a class="creation-web__image" href="{{ route('creation', $creation['slug']) }}" aria-label="Read the {{ $creation['name'] }} project story">
-                            <img src="{{ asset($creation['image']) }}" alt="{{ $creation['name'] }} website built by Saiffil Fariz" width="1200" height="850" loading="lazy">
+                            <span class="v3-browser-frame" aria-hidden="true"><i></i><i></i><i></i></span><img src="{{ asset($creation['image']) }}" alt="{{ $creation['name'] }} website built by Saiffil Fariz" width="1200" height="850" loading="lazy">
                             <span aria-hidden="true">↗</span>
                         </a>
-                        <div class="creation-web__copy"><p class="creation-context">{{ $creation['type'] }}</p><h3><a href="{{ route('creation', $creation['slug']) }}">{{ $creation['name'] }}</a></h3><div class="tag-row"><span class="chip">{{ $creation['relationship'] ?? 'Owned venture' }}</span><span class="chip chip--accent">{{ $creation['status'] ?? 'Live' }}</span></div><p>{{ $creation['description'] }}</p><div class="creation-web__actions"><a class="link" href="{{ route('creation', $creation['slug']) }}">Read the project story</a><a class="creation-web__visit" href="{{ $creation['url'] }}" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a></div></div>
+                        <div class="creation-web__copy"><p class="v3-exhibit-number">PROJECT 0{{ $loop->iteration }}</p><p class="creation-context">{{ $creation['type'] }}</p><h3><a href="{{ route('creation', $creation['slug']) }}">{{ $creation['name'] }}</a></h3><div class="tag-row"><span class="chip">{{ $creation['relationship'] ?? 'Owned venture' }}</span><span class="chip chip--accent">{{ $creation['status'] ?? 'Live' }}</span></div><p>{{ $creation['description'] }}</p><div class="creation-web__actions"><a class="link" href="{{ route('creation', $creation['slug']) }}">Read the project story</a><a class="creation-web__visit" href="{{ $creation['url'] }}" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a></div></div>
                     </article>
                 @endforeach
             </div>

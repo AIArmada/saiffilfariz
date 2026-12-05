@@ -6,13 +6,13 @@
             <div class="phero__copy">
                 <p class="phero__eyebrow">Ideas, shared in the room</p>
                 <h1>Speaking</h1>
-                <h2 class="v3-hero-subtitle">Share. Teach. <em>Empower.</em></h2>
-                <p class="lede">Keynotes, workshops and programmes that turn ideas about AI, technology, business and creativity into practical understanding. Browse {{ $total }} documented sessions and the stories behind them.</p>
+                <p class="v3-hero-subtitle">Knowledge is meant<br>to be <em>shared.</em></p>
+                <p class="lede">The best moment in a room is when something complicated finally makes sense. Here are {{ $total }} documented sessions on AI, business and technology, and the learning that happened along the way.</p>
             </div>
-            <div class="phero__media">
+            <figure class="phero__media phero__media--portrait v3-speaking-portrait">
                 <x-photo name="profile-brocadecladpresenter" alt="Saiffil Fariz wearing a presenter headset"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
-            </div>
+            </figure>
         </div>
     </section>
 
@@ -24,9 +24,9 @@
                 <p class="body">Choose the format that fits your audience. Every session aims to leave people with something they can actually apply.</p>
             </div>
             <div class="v3-speaking-paths__grid">
-                <a href="{{ route('speaking-service') }}#book"><span aria-hidden="true">♩</span><h3>Keynotes & talks</h3><p>Ideas made clear, relevant and memorable.</p><b>Invite me to speak →</b></a>
-                <a href="{{ route('speaking-service') }}"><span aria-hidden="true">✦</span><h3>Workshops</h3><p>Hands-on practice built around real situations.</p><b>Explore workshops →</b></a>
-                <a href="{{ route('programmes') }}"><span aria-hidden="true">◈</span><h3>Learning programmes</h3><p>Structured development for teams and individuals.</p><b>Explore programmes →</b></a>
+                <a href="{{ route('speaking-service') }}#book"><span class="v3-path-number" aria-hidden="true">01</span><h3>Keynotes & talks</h3><p>Ideas made clear, relevant and memorable.</p><b>Invite me to speak →</b></a>
+                <a href="{{ route('speaking-service') }}"><span class="v3-path-number" aria-hidden="true">02</span><h3>Workshops</h3><p>Hands-on practice built around real situations.</p><b>Explore workshops →</b></a>
+                <a href="{{ route('programmes') }}"><span class="v3-path-number" aria-hidden="true">03</span><h3>Learning programmes</h3><p>Structured development for teams and individuals.</p><b>Explore programmes →</b></a>
             </div>
         </div>
     </section>

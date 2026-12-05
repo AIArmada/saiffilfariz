@@ -14,7 +14,7 @@
 <header class="site-header site-header--v3">
     <div class="wrap header-inner">
         <a class="header-home" href="{{ route('home') }}" aria-label="Saiffil Fariz — Home">
-            <span class="header-home__mark" aria-hidden="true">SF</span>
+            <img class="header-home__mark" src="{{ asset('images/identity/monogram.svg') }}" alt="" width="36" height="36">
             <span>Saiffil Fariz</span>
         </a>
         <nav class="primary-nav" aria-label="Primary navigation">

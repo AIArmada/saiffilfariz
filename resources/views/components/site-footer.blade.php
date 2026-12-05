@@ -1,7 +1,7 @@
 <footer class="site-footer">
     <div class="wrap">
         <div class="footer-intro">
-            <p>Independent mind.<br><em>Connected worlds.</em></p>
+            <div class="footer-signature"><img src="{{ asset('images/identity/monogram.svg') }}" alt="" width="56" height="56"><p>Still curious.<br><em>Still building.</em></p></div>
             <a class="footer-contact" href="mailto:{{ config('site.contact.email') }}">
                 Start a conversation <span aria-hidden="true">↗</span>
             </a>
@@ -15,7 +15,7 @@
             </div>
 
             <div>
-                <h4>Pages</h4>
+                <h2>Explore</h2>
                 <a href="{{ route('story') }}">My Story</a>
                 <a href="{{ route('work') }}">Work With Me</a>
                 <a href="{{ route('creations') }}">My Work</a>
@@ -24,14 +24,14 @@
             </div>
 
             <div>
-                <h4>Services</h4>
+                <h2>Work together</h2>
                 @foreach (config('site.services') as $serviceRoute => $service)
                     <a href="{{ route($serviceRoute).($service['anchor'] ? '#'.$service['anchor'] : '') }}">{{ $service['action'] }}</a>
                 @endforeach
             </div>
 
             <div>
-                <h4>Ideas by topic</h4>
+                <h2>Ideas by topic</h2>
                 @foreach (config('site.pillars') as $pillar)
                     <a href="{{ route('pillar', $pillar['slug']) }}">{{ $pillar['name'] }}</a>
                 @endforeach
