@@ -61,8 +61,11 @@ def verify_header_reveal(page):
 
     expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
     expect(header).to_have_css("opacity", "1")
-    scroll_and_settle(page, 0)
+    scroll_and_settle(page, 8)
     expect(header).to_have_css("opacity", "1")
+    scroll_and_settle(page, 0)
+    expect(header).to_have_css("opacity", "0")
+    assert page.evaluate("!document.body.hasAttribute('data-header-revealed')"), "header must reset at the top"
 
 
 def verify(page, label, route, size):
@@ -137,9 +140,11 @@ def verify(page, label, route, size):
         expect(link).to_have_attribute("aria-current", "location")
         if size in ("desktop", "mobile"):
             page.screenshot(path=str(OUTPUT / f"{section}-{size}.png"), animations="disabled")
-        page.evaluate("window.scrollTo(0, 0)")
-    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+        scroll_and_settle(page, 0)
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     if label == "home" and size != "desktop":
+        scroll_and_settle(page, 650)
+        expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
         button = page.locator("[data-burger]")
         button.click()
         expect(button).to_have_attribute("aria-expanded", "true")
@@ -159,10 +164,13 @@ def verify_interactions(browser):
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     expect(page.locator(".site-header--v3")).to_have_css("transition-duration", "0.65s, 0.65s")
     verify_header_reveal(page)
-    page.reload()
-    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
-    page.locator(".header-home").focus()
+    verify_header_reveal(page)
+    page.keyboard.press("Tab")
+    page.keyboard.press("Tab")
+    expect(page.locator(".header-home")).to_be_focused()
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+    page.locator("main").focus()
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     assert page.locator("[data-journey-chapter]").count() == 5
     if page.evaluate("CSS.supports('animation-timeline: view()')"):
         assert page.locator(".v3-journey__photo img").first.evaluate("(img) => getComputedStyle(img).animationName") == "v3-documentary-arrival"

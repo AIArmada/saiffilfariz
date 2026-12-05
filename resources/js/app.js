@@ -9,13 +9,14 @@ let lockedScroll = 0;
   const portrait = document.querySelector('.v3-home-portrait');
   const revealHeader = () => {
     document.body.dataset.headerRevealed = 'true';
-    window.removeEventListener('scroll', revealOnScroll);
-    window.removeEventListener('resize', revealOnScroll);
-    header?.removeEventListener('focusin', revealHeader);
-    window.removeEventListener('pageshow', revealOnScroll);
   };
-  const revealOnScroll = () => {
-    if (window.scrollY <= 0) return;
+  const syncHeader = () => {
+    if (document.body.dataset.menu === 'open') return;
+    if (window.scrollY <= 0) {
+      delete document.body.dataset.headerRevealed;
+      return;
+    }
+    if (document.body.hasAttribute('data-header-revealed')) return;
 
     let threshold = Math.min(240, Math.max(120, window.innerHeight * 0.25));
     if (portrait && getComputedStyle(portrait).position === 'relative') {
@@ -25,11 +26,16 @@ let lockedScroll = 0;
     if (window.scrollY >= Math.ceil(Math.min(threshold, availableScroll))) revealHeader();
   };
 
-  window.addEventListener('scroll', revealOnScroll, { passive: true });
-  window.addEventListener('resize', revealOnScroll, { passive: true });
-  window.addEventListener('pageshow', revealOnScroll);
+  window.addEventListener('scroll', syncHeader, { passive: true });
+  window.addEventListener('resize', syncHeader, { passive: true });
+  window.addEventListener('pageshow', syncHeader);
   header?.addEventListener('focusin', revealHeader);
-  revealOnScroll();
+  header?.addEventListener('focusout', () => {
+    queueMicrotask(() => {
+      if (!header.contains(document.activeElement)) syncHeader();
+    });
+  });
+  syncHeader();
 }
 
 function setMenu(open, restoreFocus = false) {

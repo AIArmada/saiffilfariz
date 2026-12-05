@@ -2,7 +2,7 @@
 import json
 
 from playwright.sync_api import expect, sync_playwright
-from browser_visual import BASE, OUTPUT, ROUTES, verify_header_reveal
+from browser_visual import BASE, OUTPUT, ROUTES, scroll_and_settle, verify_header_reveal
 
 PHONES = ((320, 568), (375, 667), (390, 844), (430, 932), (844, 390))
 PRIMARY = ("home", "story", "creations", "speaking", "ideas", "work")
@@ -78,8 +78,10 @@ def interactions(page):
     page.locator(".header-home").focus()
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
-    page.reload()
+    page.locator("main").focus()
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
+    verify_header_reveal(page)
+    verify_header_reveal(page)
     page.evaluate("window.scrollTo({top: 650, behavior: 'instant'})")
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     y = page.evaluate("scrollY")
@@ -97,6 +99,12 @@ def interactions(page):
     expect(burger).to_be_focused()
     expect(page.locator("#mobile-nav")).not_to_be_visible()
     assert abs(page.evaluate("scrollY") - y) <= 2
+    scroll_and_settle(page, 0)
+    # A keyboard-focused control remains visible until focus moves away.
+    page.locator("main").focus()
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
+    scroll_and_settle(page, 650)
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     burger.tap()
     page.locator('#mobile-nav a[href$="/ideas"]').first.tap()
     expect(page).to_have_url(BASE + "/ideas")
