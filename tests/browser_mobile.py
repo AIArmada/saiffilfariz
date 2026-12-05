@@ -15,6 +15,8 @@ def visit(page, label, width, height):
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{label}/{width}: horizontal overflow"
     assert page.locator("main h1").is_visible()
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
+    assert page.evaluate("!document.body.hasAttribute('data-header-revealed')")
     assert page.evaluate("innerWidth") == width
     bad = page.locator(TARGETS).evaluate_all("""els => els.filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible').map(e => ({name: e.textContent.trim().slice(0,50) || e.getAttribute('wire:model'), h: e.getBoundingClientRect().height, w: e.getBoundingClientRect().width})).filter(e => e.h < 43.5 || e.w < 23.5)""")
     assert not bad, f"{label}/{width}: undersized touch controls {bad}"
@@ -33,7 +35,8 @@ def visit(page, label, width, height):
         assert copy and photo and header and primary and secondary
         expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
         assert header["y"] + header["height"] <= 1, f"{width}: hidden header occupies screen"
-        assert 0 <= photo["y"] <= 2, f"{width}: unnecessary space above portrait"
+        assert abs(photo["y"] - header["height"] - 16) <= 2, f"{width}: portrait lacks header clearance"
+        assert page.locator(".v3-home-art").bounding_box()["y"] <= 1, "artwork must extend to top"
         assert page.evaluate("!document.body.hasAttribute('data-header-revealed')")
         assert photo["y"] + photo["height"] <= copy["y"] + 1, f"{width}: portrait must precede hero copy without overlap"
         assert photo["height"] >= 180, f"{width}: portrait too small"
@@ -42,17 +45,25 @@ def visit(page, label, width, height):
         if width <= 430:
             assert page.locator(".hero__copy h1").bounding_box()["y"] < height, f"{width}: headline not visible in first screen"
             # Larger phones retain first-screen actions; the smallest phones can scroll naturally.
-            allowance = 112 if width < 360 else 32 if width < 390 else 0
+            allowance = (112 if width < 360 else 32 if width < 390 else 0) + header["height"] + 16
             assert max(primary["y"] + primary["height"], secondary["y"] + secondary["height"]) <= height + allowance, f"{width}: actions too far below first screen"
     if width == 390 and label in PRIMARY:
         page.screenshot(path=str(OUTPUT / f"phone-{label}.png"), animations="disabled")
+    heading_y = page.locator("main h1").bounding_box()["y"]
+    page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
+    expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     if label == "home":
-        page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
-        expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
-        expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
-        page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
-        expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+        shown_header = page.locator(".site-header--v3").bounding_box()
+        shown_photo = page.locator(".v3-home-portrait").bounding_box()
+        assert shown_photo["y"] >= shown_header["y"] + shown_header["height"] + 6, "first scroll covers portrait"
+    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+    assert abs(page.locator("main h1").bounding_box()["y"] - heading_y) <= 1, "header reveal shifts heading"
+    if label == "home":
         assert abs(page.locator(".v3-home-portrait").bounding_box()["y"] - photo["y"]) <= 1, "header reveal shifts hero layout"
+        shown_header = page.locator(".site-header--v3").bounding_box()
+        assert photo["y"] >= shown_header["y"] + shown_header["height"] + 14, "header overlaps portrait at top"
 
 
 def interactions(page):
@@ -117,6 +128,7 @@ def main():
             page.locator(".mobile-fallback summary").tap()
             page.locator('.mobile-fallback a[href$="/story"]').tap()
             expect(page).to_have_url(BASE + "/story")
+            expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
             context.close()
             browser.close()
     (OUTPUT / "mobile-first.json").write_text(json.dumps({"touch_route_checks": count, "viewports": PHONES, "engines": ["chromium", "webkit"], "menu_and_form": "passed", "no_js_navigation": "passed"}, indent=2))

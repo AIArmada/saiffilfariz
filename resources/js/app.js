@@ -4,7 +4,7 @@ const headerHome = document.querySelector('.header-home');
 const headerContact = document.querySelector('.header-cta');
 let lockedScroll = 0;
 
-if (document.body.dataset.heroHeader === 'overlay') {
+{
   const header = document.querySelector('.site-header--v3');
   const revealHeader = () => {
     document.body.dataset.headerRevealed = 'true';
