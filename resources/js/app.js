@@ -6,6 +6,10 @@ let lockedScroll = 0;
 
 function setMenu(open, restoreFocus = false) {
   if ((document.body.dataset.menu === 'open') === open) return;
+  if (open) {
+    lockedScroll = window.scrollY;
+    document.body.style.setProperty('--menu-scroll', `-${lockedScroll}px`);
+  }
   document.body.dataset.menu = open ? 'open' : 'closed';
   burger?.setAttribute('aria-expanded', String(open));
   burger?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -17,8 +21,6 @@ function setMenu(open, restoreFocus = false) {
     .forEach((element) => element?.toggleAttribute('inert', open));
 
   if (open) {
-    lockedScroll = window.scrollY;
-    document.body.style.setProperty('--menu-scroll', `-${lockedScroll}px`);
     mobileNav.scrollTop = 0;
     mobileNav.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
   } else {
