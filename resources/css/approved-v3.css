@@ -679,7 +679,7 @@ body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:f
 .v3-series-hero__poster img { width: 100%; height: auto; border: 6px solid #f5e7cd; box-shadow: 0 20px 44px #0006; }
 .v3-series-hero__poster figcaption { margin-top: 12px; color: #e9dbc8; font-size: 13px; text-align: center; }
 .v3-series-hero__link { margin-top: 24px; }
-.post-cover__graphic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.post-cover__graphic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 720px) {
   .v3-page--story .phero, .v3-page--speaking .phero, .v3-page--speaking-service .phero, .v3-page--contact .phero, .v3-page--build .build-opening, .v3-page--consulting .phero, .v3-page--programmes .phero, .v3-page--series .v3-series-hero { background-position: center, 65% center; }
   .v3-page--story .phero__inner, .v3-page--speaking .phero__inner, .v3-page--contact .phero__inner { gap: 20px; }

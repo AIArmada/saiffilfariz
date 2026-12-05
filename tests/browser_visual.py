@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -44,9 +45,10 @@ def verify(page, label, route, size):
     if label.startswith("pillar-"):
         slug = label.removeprefix("pillar-")
         expect(page.locator(".v3-page--topic")).to_have_attribute("data-topic", slug)
-        expect(page.locator(".v3-discipline-media img")).to_have_attribute("src", __import__("re").compile(f"/topic-{slug}\\.svg$"))
+        expect(page.locator(".v3-discipline-media img")).to_have_attribute("src", re.compile(f"/topic-{slug}\\.svg$"))
         assert page.locator(".v3-discipline-media img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label == "series":
+        expect(page.locator(".v3-series-hero__poster img")).to_have_attribute("src", re.compile("/assets/img/series/talk-with-ceo/"))
         assert page.locator(".v3-series-hero__poster img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label == "home":
         art = page.locator(".v3-home-art")
