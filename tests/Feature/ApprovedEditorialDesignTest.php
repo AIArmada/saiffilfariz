@@ -76,12 +76,13 @@ class ApprovedEditorialDesignTest extends TestCase
     {
         foreach (['code', 'commerce', 'influence', 'education', 'character'] as $topic) {
             $this->assertFileExists(public_path('images/identity/discipline-'.$topic.'.svg'));
+            $this->assertFileExists(public_path('images/identity/topic-'.$topic.'.svg'));
             $this->get('/pillars/'.$topic)
                 ->assertOk()
-                ->assertSee('discipline-'.$topic.'.svg', false);
+                ->assertSee('topic-'.$topic.'.svg', false);
         }
 
-        foreach (['monogram', 'technical-grid', 'connections', 'archive-lines', 'stage-lines'] as $asset) {
+        foreach (['monogram', 'technical-grid', 'connections', 'archive-lines', 'stage-lines', 'hero-archive', 'hero-studio', 'hero-stage', 'hero-conversation', 'hero-systems', 'hero-strategy', 'hero-learning'] as $asset) {
             $this->assertFileExists(public_path('images/identity/'.$asset.'.svg'));
         }
     }

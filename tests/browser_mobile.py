@@ -26,6 +26,10 @@ def visit(page, label, width, height):
     if width <= 430:
         small_inputs = page.locator(".form-rows input, .form-rows select, .form-rows textarea").evaluate_all("els => els.filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).length")
         assert small_inputs == 0, f"{label}/{width}: inputs trigger iOS zoom"
+    if label == "creations":
+        assert page.locator(".v3-work-hero-proof img").evaluate("(img) => img.complete && img.naturalWidth > 0")
+    if label.startswith("pillar-"):
+        assert page.locator(".phero .v3-discipline-media img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label == "home":
         primary = page.locator(".hero__primary").bounding_box()
         secondary = page.locator(".hero__secondary").bounding_box()

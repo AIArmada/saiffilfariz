@@ -13,7 +13,7 @@
                 </div>
             </div>
             <div class="phero__media phero__media--portrait v3-consulting-portrait">
-                <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit"
+                <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
                          sizes="(max-width: 480px) 65vw, (max-width: 720px) 70vw, 44vw" :eager="true" />
             </div>
         </div>
