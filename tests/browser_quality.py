@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from browser_visual import BASE, OUTPUT, ROUTES
+from browser_visual import BASE, OUTPUT, ROUTES, verify_header_reveal
 
 PRIMARY = ("home", "story", "creations", "speaking", "ideas", "work")
 VIEWPORTS = {"mobile": (390, 844), "desktop": (1440, 900)}
@@ -55,8 +55,7 @@ def audit_engines(playwright):
                 assert page.locator("main h1").count() == 1
                 assert page.locator("main h1").is_visible()
                 expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
-                page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
-                expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+                verify_header_reveal(page)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{engine.name}/{size}/{label}: overflow"
                 if label == "home":
                     assert page.locator("[data-journey-chapter]").count() == 5

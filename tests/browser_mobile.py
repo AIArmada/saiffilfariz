@@ -2,7 +2,7 @@
 import json
 
 from playwright.sync_api import expect, sync_playwright
-from browser_visual import BASE, OUTPUT, ROUTES
+from browser_visual import BASE, OUTPUT, ROUTES, verify_header_reveal
 
 PHONES = ((320, 568), (375, 667), (390, 844), (430, 932), (844, 390))
 PRIMARY = ("home", "story", "creations", "speaking", "ideas", "work")
@@ -64,15 +64,7 @@ def visit(page, label, width, height):
     if width == 390 and label in PRIMARY:
         page.screenshot(path=str(OUTPUT / f"phone-{label}.png"), animations="disabled")
     heading_y = page.locator("main h1").bounding_box()["y"]
-    page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
-    expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
-    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
-    if label == "home":
-        shown_header = page.locator(".site-header--v3").bounding_box()
-        shown_photo = page.locator(".v3-home-portrait").bounding_box()
-        assert shown_photo["y"] >= shown_header["y"] + shown_header["height"] + 6, "first scroll covers portrait"
-    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
-    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+    verify_header_reveal(page)
     assert abs(page.locator("main h1").bounding_box()["y"] - heading_y) <= 1, "header reveal shifts heading"
     if label == "home":
         assert abs(page.locator(".v3-home-portrait").bounding_box()["y"] - photo["y"]) <= 1, "header reveal shifts hero layout"

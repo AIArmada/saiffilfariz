@@ -28,6 +28,43 @@ ROUTES = {
 SIZES = {"small": (320, 720), "mobile": (390, 844), "tablet": (768, 1024), "desktop": (1440, 900)}
 
 
+def scroll_and_settle(page, top):
+    page.evaluate("""async top => {
+        window.scrollTo({top, behavior: 'instant'});
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""", top)
+
+
+def verify_header_reveal(page):
+    header = page.locator(".site-header--v3")
+    expect(header).to_have_css("opacity", "0")
+    for offset in (8, 100):
+        scroll_and_settle(page, offset)
+        expect(header).to_have_css("opacity", "0")
+        assert page.evaluate("!document.body.hasAttribute('data-header-revealed')"), "header revealed during a small scroll"
+
+    portrait = page.locator(".v3-home-portrait")
+    if portrait.count() and portrait.evaluate("(el) => getComputedStyle(el).position === 'relative'"):
+        bottom = portrait.evaluate("(el) => el.getBoundingClientRect().bottom + scrollY")
+        scroll_and_settle(page, int(bottom) - 8)
+        expect(header).to_have_css("opacity", "0")
+        assert page.evaluate("!document.body.hasAttribute('data-header-revealed')"), "header revealed before portrait cleared the viewport"
+        scroll_and_settle(page, int(bottom) + 2)
+        expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
+        assert portrait.bounding_box()["y"] + portrait.bounding_box()["height"] <= 1, "header covers the portrait during reveal"
+    else:
+        threshold = page.evaluate("Math.ceil(Math.min(240, Math.max(120, innerHeight * 0.25)))")
+        scroll_and_settle(page, threshold - 1)
+        expect(header).to_have_css("opacity", "0")
+        assert page.evaluate("!document.body.hasAttribute('data-header-revealed')")
+        scroll_and_settle(page, threshold + 1)
+
+    expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
+    expect(header).to_have_css("opacity", "1")
+    scroll_and_settle(page, 0)
+    expect(header).to_have_css("opacity", "1")
+
+
 def verify(page, label, route, size):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -91,6 +128,7 @@ def verify(page, label, route, size):
         page.screenshot(path=str(OUTPUT / f"{label}-{size}.png"), full_page=True, animations="disabled")
         if label in ("home", "story", "creations", "speaking", "ideas", "work"):
             page.screenshot(path=str(OUTPUT / f"{label}-{size}-hero.png"), animations="disabled")
+    verify_header_reveal(page)
     if label in ("home", "story"):
         section = "journey" if label == "home" else "documentary"
         assert page.locator("[data-journey-chapter]").count() == (5 if label == "home" else 6)
@@ -100,10 +138,6 @@ def verify(page, label, route, size):
         if size in ("desktop", "mobile"):
             page.screenshot(path=str(OUTPUT / f"{section}-{size}.png"), animations="disabled")
         page.evaluate("window.scrollTo(0, 0)")
-    page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
-    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
-    expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
-    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     if label == "home" and size != "desktop":
         button = page.locator("[data-burger]")
@@ -122,6 +156,10 @@ def verify_interactions(browser):
     context = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
     page = context.new_page()
     assert page.goto(BASE + "/").ok
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
+    expect(page.locator(".site-header--v3")).to_have_css("transition-duration", "0.65s, 0.65s")
+    verify_header_reveal(page)
+    page.reload()
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     page.locator(".header-home").focus()
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
