@@ -231,7 +231,7 @@ document.querySelectorAll('[data-project-experience]').forEach((experience) => {
     panels.forEach((panel, step) => { panel.hidden = step !== index; });
 
     if (announce) {
-      status.textContent = buttons[index].getAttribute('aria-label');
+      status.textContent = buttons[index].textContent.trim().replace(/\s+/g, ' ');
     }
   };
 

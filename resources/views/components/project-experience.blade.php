@@ -8,7 +8,7 @@
         </div>
         <div class="project-experience__controls" role="group" aria-label="Choose a part of the ticketing journey" data-experience-controls hidden>
             @foreach ($screenshots as $index => $screenshot)
-                <button type="button" aria-label="0{{ $index + 1 }} {{ $screenshot['label'] }}" aria-pressed="false" aria-controls="experience-panel-{{ $index }}" data-experience-step="{{ $index }}" wire:key="experience-control-{{ $index }}"><span aria-hidden="true">0{{ $index + 1 }}</span>{{ $screenshot['label'] }}</button>
+                <button type="button" aria-pressed="false" aria-controls="experience-panel-{{ $index }}" data-experience-step="{{ $index }}" wire:key="experience-control-{{ $index }}"><span aria-hidden="true">0{{ $index + 1 }}</span> {{ $screenshot['label'] }}</button>
             @endforeach
         </div>
         <p class="sr-only" role="status" aria-live="polite" data-experience-status></p>

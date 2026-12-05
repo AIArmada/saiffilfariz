@@ -44,6 +44,10 @@ def verify(page, label, route, size):
         assert art.locator("img").evaluate("(el) => getComputedStyle(el).filter") == "none"
         assert portrait.evaluate("(el) => getComputedStyle(el).opacity") == "1"
         assert portrait.evaluate("(el) => Number(getComputedStyle(el).zIndex) > Number(getComputedStyle(el.closest('.hero--connected'), '::before').zIndex)")
+    if size in ("mobile", "small") and label in ("speaking", "work", "consulting", "programmes"):
+        copy = page.locator(".phero__copy").bounding_box()
+        photo = page.locator(".phero__media--portrait").bounding_box()
+        assert copy and photo and photo["y"] >= copy["y"] + copy["height"] - 1, f"{label}: portrait overlaps hero copy"
     if size in ("desktop", "mobile"):
         page.evaluate("""async () => {
             const images = [...document.images].filter(img => img.getClientRects().length && img.getAttribute('src'));
@@ -94,7 +98,9 @@ def verify_interactions(browser):
     assert page.locator(".creation-web").first.is_visible()
     assert page.goto(BASE + "/creations/nusavue").ok
     buttons = page.locator("[data-experience-step]")
+    expect(buttons.first).to_have_accessible_name('Choose a section')
     buttons.first.click()
+    expect(page.locator('[data-experience-status]')).to_contain_text('Choose a section')
     expect(buttons.first).to_have_attribute("aria-pressed", "true")
     page.locator('[data-experience-panel="0"] [data-experience-zoom]').click()
     expect(page.locator("[data-experience-dialog]")).to_be_visible()
