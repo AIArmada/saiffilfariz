@@ -49,6 +49,28 @@ class SiteRebuildQualityGatesTest extends TestCase
             ->assertDontSee('story-reflective-closing-', false);
     }
 
+    public function test_editorial_journey_preserves_authentic_photos_and_generated_art_is_decorative(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('id="journey-curiosity"', false)
+            ->assertSee('id="journey-building"', false)
+            ->assertSee('id="journey-business"', false)
+            ->assertSee('id="journey-sharing"', false)
+            ->assertSee('id="journey-impact"', false)
+            ->assertSee('editorial-continuous-thread-400.webp', false)
+            ->assertSee('story-saiffil-whizkid-1989-v1-', false)
+            ->assertSee('profile-charcoalgrey-', false);
+
+        $this->get('/build')
+            ->assertOk()
+            ->assertSee('editorial-blueprint-study-400.webp', false);
+
+        foreach (['editorial-continuous-thread', 'editorial-blueprint-study'] as $name) {
+            $this->assertFileExists(public_path('assets/img/opt/'.$name.'-400.webp'));
+        }
+    }
+
     public function test_home_recognition_renders_with_letter_link(): void
     {
         $this->get('/')

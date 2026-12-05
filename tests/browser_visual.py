@@ -47,6 +47,14 @@ def verify(page, label, route, size):
             .map(img => img.currentSrc || img.src)""")
         assert not broken, f"{label}: broken images {broken}"
         page.screenshot(path=str(OUTPUT / f"{label}-{size}.png"), full_page=True, animations="disabled")
+        if label in ("home", "story", "creations", "speaking", "ideas", "work"):
+            page.screenshot(path=str(OUTPUT / f"{label}-{size}-hero.png"), animations="disabled")
+        if label == "home":
+            assert page.locator("[data-journey-chapter]").count() == 5
+            page.locator(".editorial-journey__nav a").nth(2).click()
+            expect(page.locator(".editorial-journey__nav a").nth(2)).to_have_attribute("aria-current", "location")
+            page.screenshot(path=str(OUTPUT / f"journey-{size}.png"), animations="disabled")
+            page.evaluate("window.scrollTo(0, 0)")
     if label == "home" and size != "desktop":
         button = page.locator("[data-burger]")
         button.click()

@@ -281,3 +281,20 @@ document.querySelectorAll('[data-project-experience]').forEach((experience) => {
     });
   }
 });
+
+/* A reading position indicator, not scroll hijacking. Native links always work. */
+document.querySelectorAll('[data-editorial-journey]').forEach((journey) => {
+  const links = [...journey.querySelectorAll('.editorial-journey__nav a')];
+  const chapters = [...journey.querySelectorAll('[data-journey-chapter]')];
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((link) => {
+        if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-25% 0px -45% 0px' });
+  chapters.forEach((chapter) => observer.observe(chapter));
+});
