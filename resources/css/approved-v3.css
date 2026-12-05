@@ -650,10 +650,12 @@ body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:f
 /* A coherent visual universe: atmosphere follows the subject; documentary photographs remain genuine. */
 .v3-page--story .phero { background: linear-gradient(90deg,#201a1c 0%,#201a1cdd 32%,#21191c12 85%), url('/images/identity/hero-archive.svg') center / cover, #201a1c; }
 .v3-page--work .v3-work-hero-art { background: linear-gradient(90deg,#061325cc,#06132544 65%),url('/images/identity/hero-studio.svg') center / cover; opacity: 1; }
-.v3-page--work .creations-opening__inner { align-items: center; }
-.v3-work-hero-proof { margin-top: clamp(22px,3vw,38px); max-width: 460px; }
+.v3-page--work .creations-opening__inner { align-items: center; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: clamp(28px,5vw,80px); }
+.creations-opening__intro { min-width: 0; }
+.creations-opening__intro .creations-opening__note { margin-top: 24px; gap: 16px; }
+.v3-work-hero-proof { width: 100%; max-width: 620px; margin: 0 auto; }
 .v3-work-hero-proof a { display: block; border: 1px solid #839caf; border-radius: 8px; overflow: hidden; background: #091a2e; box-shadow: 0 16px 40px #0005; }
-.v3-work-hero-proof img { width: 100%; height: auto; aspect-ratio: 1200 / 850; object-fit: cover; }
+.v3-work-hero-proof img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
 .v3-work-hero-proof a > span { display: flex; justify-content: space-between; padding: 10px 15px; color: #f1d6a2; font-size: 14px; min-height: 44px; align-items: center; }
 .v3-page--speaking .phero, .v3-page--speaking-service .phero { background: linear-gradient(90deg,#150e28e8,#160e2aaa 38%,#150c3010 85%),url('/images/identity/hero-stage.svg') center / cover,#150e28; }
 .v3-page--speaking .v3-speaking-portrait { filter: drop-shadow(0 16px 35px #08051775); }
@@ -662,6 +664,7 @@ body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:f
 .v3-page--ideas .v3-journal-art { border: 0; border-radius: 0; background: transparent; box-shadow: none; mask-image: radial-gradient(ellipse 82% 78% at center,#000 52%,transparent 100%); }
 .v3-page--ideas .v3-journal-art img { object-fit: cover; }
 .v3-page--build .build-opening { background: linear-gradient(90deg,#091827ef,#09182788 54%,#09182725),url('/images/identity/hero-systems.svg') center / cover,#091827; }
+.v3-page--build .build-opening::before { content: none; }
 .v3-page--consulting .phero { background: linear-gradient(90deg,#101e26ec,#101e26a0 43%,#101e2611),url('/images/identity/hero-strategy.svg') center / cover,#101e26; }
 .v3-page--programmes .phero { background: linear-gradient(90deg,#17251fef,#17251f99 43%,#17251f00),url('/images/identity/hero-learning.svg') center / cover,#17251f; }
 .v3-page--speaking-service .phero__media--wide { border-radius: 8px; box-shadow: 0 20px 44px #09061966; }
@@ -684,8 +687,21 @@ body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:f
   .v3-page--story .phero, .v3-page--speaking .phero, .v3-page--speaking-service .phero, .v3-page--contact .phero, .v3-page--build .build-opening, .v3-page--consulting .phero, .v3-page--programmes .phero, .v3-page--series .v3-series-hero { background-position: center, 65% center; }
   .v3-page--story .phero__inner, .v3-page--speaking .phero__inner, .v3-page--contact .phero__inner { gap: 20px; }
   .v3-page--speaking .v3-speaking-portrait { height: clamp(250px,80vw,370px); }
-  .v3-page--work .creations-opening__inner { gap: 24px; }
-  .v3-work-hero-proof { max-width: 100%; margin-top: 22px; }
+  .v3-page--work .creations-opening__inner { grid-template-columns: minmax(0,1fr); gap: 24px; padding-top: 0; }
+  .creations-opening__intro .creations-opening__note { margin-top: 18px; gap: 12px; }
+  .v3-work-hero-proof { max-width: 100%; }
   .v3-page--ideas .v3-journal-art { mask-image: radial-gradient(ellipse 86% 86% at center,#000 52%,transparent 100%); }
   .v3-series-hero__poster { width: min(70vw,300px); }
+}
+
+/* Fill the initial header clearance with the page's own surface, not a black band. */
+body[data-hero-header="standard"] .v3-page > .phero:first-child { padding-top: var(--page-header-clearance); }
+body[data-hero-header="standard"] .reading-page { padding-top: var(--page-header-clearance); }
+body[data-hero-header="standard"] .v3-page--work .creations-opening { padding-top: calc(var(--page-header-clearance) + 56px); }
+body[data-hero-header="standard"] .v3-page--build .build-opening { padding-top: calc(var(--page-header-clearance) + clamp(70px,9vw,120px)); }
+body[data-hero-header="standard"] .creation-story__opening { padding-top: calc(var(--page-header-clearance) + 36px); }
+@media (max-width: 720px) {
+  body[data-hero-header="standard"] .v3-page--work .creations-opening { padding-top: calc(var(--page-header-clearance) + 24px); }
+  body[data-hero-header="standard"] .v3-page--build .build-opening { padding-top: calc(var(--page-header-clearance) + 26px); }
+  body[data-hero-header="standard"] .creation-story__opening { padding-top: calc(var(--page-header-clearance) + 28px); }
 }

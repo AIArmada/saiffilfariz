@@ -11,7 +11,7 @@
             </div>
             <figure class="phero__media phero__media--portrait v3-speaking-portrait">
                 <x-photo name="profile-brocadecladpresenter" alt="Saiffil Fariz wearing a presenter headset"
-                         sizes="(max-width: 720px) 90vw, 44vw" :eager="true" class="cutout-top" />
+                         sizes="(max-width: 720px) clamp(188px, 60vw, 278px), 44vw" :eager="true" class="cutout-top" />
             </figure>
         </div>
     </section>

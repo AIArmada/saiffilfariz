@@ -4,12 +4,21 @@
     <section class="creations-opening">
         <div class="v3-work-hero-art" aria-hidden="true"></div>
         <div class="wrap creations-opening__inner">
-            <div><p class="creation-context">Technology · Business · Creativity · People</p><h1>From imagination<br>to reality.</h1><div class="v3-work-hero-proof"><a href="{{ route('creation', 'nusavue') }}"><img src="{{ asset('images/projects/nusavue.jpg') }}" alt="Nusavue ticketing platform project preview" width="1200" height="850" fetchpriority="high" decoding="async"><span>Selected work <span aria-hidden="true">↗</span></span></a></div></div>
-            <div class="creations-opening__note">
-                <p class="lede">Some of these projects began with a client's brief. Others started with a question I wanted to answer, a song I wanted to make or a problem I could not leave alone.</p>
-                <p>Explore the finished work, the thinking behind it and the pieces of the experience you do not usually get to see.</p>
-                <a class="btn btn--primary" href="{{ route('creation', 'nusavue') }}#inside-experience">Explore Nusavue’s ticketing experience</a>
+            <div class="creations-opening__intro">
+                <p class="creation-context">Technology · Business · Creativity · People</p>
+                <h1>From imagination<br>to reality.</h1>
+                <div class="creations-opening__note">
+                    <p class="lede">Some projects begin with a brief. Others begin with a question, a song or a problem I cannot leave alone.</p>
+                    <p>Explore the finished work and the thinking behind the experience.</p>
+                    <a class="btn btn--primary" href="{{ route('creation', 'nusavue') }}#inside-experience">Explore Nusavue’s ticketing experience</a>
+                </div>
             </div>
+            <figure class="v3-work-hero-proof">
+                <a href="{{ route('creation', 'nusavue') }}">
+                    <img src="{{ asset('images/projects/nusavue-event-desktop.jpg') }}" alt="Archived Konsert KITA event page, built with Nusavue" width="1440" height="900" fetchpriority="high" decoding="async">
+                    <span>Selected work · Archived project <span aria-hidden="true">↗</span></span>
+                </a>
+            </figure>
         </div>
         <div class="wrap creations-opening__line"><span>For a brief.</span><span>For a cause.</span><span>For the joy of it.</span></div>
     </section>

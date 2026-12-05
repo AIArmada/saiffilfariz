@@ -132,7 +132,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
 
 .site-header { position: fixed; z-index: 100; top: 0; right: 0; left: 0; height: var(--header-h); pointer-events: none; }
-body[data-hero-header="standard"] main { padding-top: var(--header-h); }
+body[data-hero-header="standard"] { --page-header-clearance: var(--header-h); }
 .header-inner { display: flex; height: 100%; align-items: center; gap: clamp(14px, 2.2vw, 28px); }
 .brand { display: inline-flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; line-height: 1; }
 .brand__name { color: var(--ink); font-size: 29px; font-weight: 500; letter-spacing: -.065em; }

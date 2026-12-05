@@ -18,6 +18,9 @@ def visit(page, label, width, height):
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     assert page.evaluate("!document.body.hasAttribute('data-header-revealed')")
     assert page.evaluate("innerWidth") == width
+    surface = page.locator("main > .v3-page > section:first-child, main > .reading-page, main > .creation-story > section:first-child")
+    assert surface.count() == 1, f"{label}: missing initial page surface"
+    assert abs(surface.bounding_box()["y"]) <= 1, f"{label}: gap above initial page surface"
     bad = page.locator(TARGETS).evaluate_all("""els => els.filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible').map(e => ({name: e.textContent.trim().slice(0,50) || e.getAttribute('wire:model'), h: e.getBoundingClientRect().height, w: e.getBoundingClientRect().width})).filter(e => e.h < 43.5 || e.w < 23.5)""")
     assert not bad, f"{label}/{width}: undersized touch controls {bad}"
     assert page.locator(".site-header--v3 .header-cta").is_visible()
@@ -28,6 +31,9 @@ def visit(page, label, width, height):
         assert small_inputs == 0, f"{label}/{width}: inputs trigger iOS zoom"
     if label == "creations":
         assert page.locator(".v3-work-hero-proof img").evaluate("(img) => img.complete && img.naturalWidth > 0")
+        action = page.locator(".creations-opening__note .btn").bounding_box()
+        proof = page.locator(".v3-work-hero-proof").bounding_box()
+        assert action and proof and action["y"] + action["height"] <= proof["y"] + 1, "project preview displaces primary action on mobile"
     if label.startswith("pillar-"):
         assert page.locator(".phero .v3-discipline-media img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label == "home":

@@ -39,6 +39,9 @@ def verify(page, label, route, size):
     assert page.locator("main h1").is_visible(), f"{label}: hidden heading"
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{label}: horizontal overflow"
+    surface = page.locator("main > .v3-page > section:first-child, main > .reading-page, main > .creation-story > section:first-child")
+    assert surface.count() == 1, f"{label}: missing initial page surface"
+    assert abs(surface.bounding_box()["y"]) <= 1, f"{label}: gap above initial page surface"
     if label == "creations":
         expect(page.locator(".v3-work-hero-proof img")).to_be_visible()
         assert page.locator(".v3-work-hero-proof img").evaluate("(img) => img.complete && img.naturalWidth > 0")
@@ -73,6 +76,8 @@ def verify(page, label, route, size):
     for url in visual_assets:
         asset_response = page.request.get(url)
         assert asset_response.ok, f"{label}: background failed to load {url}"
+        if "/images/identity/hero-" in url:
+            assert page.locator('link[rel="preload"][as="image"]').evaluate_all("(els, url) => els.some(el => el.href === url)", url), f"{label}: hero artwork not preloaded"
     if size in ("desktop", "mobile"):
         page.evaluate("""async () => {
             const images = [...document.images].filter(img => img.getClientRects().length && img.getAttribute('src'));
