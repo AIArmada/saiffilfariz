@@ -49,7 +49,10 @@ def verify(page, label, route, size):
         assert copy and photo
         if size in ("mobile", "small"):
             assert photo["y"] + photo["height"] <= copy["y"] + 1, "mobile hero portrait must precede text"
+        if size != "desktop":
+            expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
         if size == "desktop":
+            expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
             assert photo["x"] > copy["x"], "desktop hero must retain its right-hand portrait"
             assert portrait.evaluate("(el) => getComputedStyle(el).position") == "absolute"
     if size in ("mobile", "small") and label in ("speaking", "work", "consulting", "programmes"):
@@ -79,6 +82,8 @@ def verify(page, label, route, size):
             page.screenshot(path=str(OUTPUT / f"{section}-{size}.png"), animations="disabled")
         page.evaluate("window.scrollTo(0, 0)")
     if label == "home" and size != "desktop":
+        page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
+        expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
         button = page.locator("[data-burger]")
         button.click()
         expect(button).to_have_attribute("aria-expanded", "true")

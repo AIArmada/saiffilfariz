@@ -4,6 +4,24 @@ const headerHome = document.querySelector('.header-home');
 const headerContact = document.querySelector('.header-cta');
 let lockedScroll = 0;
 
+if (document.body.dataset.heroHeader === 'overlay') {
+  const header = document.querySelector('.site-header--v3');
+  const revealHeader = () => {
+    document.body.dataset.headerRevealed = 'true';
+    window.removeEventListener('scroll', revealOnScroll);
+    header?.removeEventListener('focusin', revealHeader);
+    window.removeEventListener('pageshow', revealOnScroll);
+  };
+  const revealOnScroll = () => {
+    if (window.scrollY > 0) revealHeader();
+  };
+
+  window.addEventListener('scroll', revealOnScroll, { passive: true });
+  window.addEventListener('pageshow', revealOnScroll);
+  header?.addEventListener('focusin', revealHeader);
+  revealOnScroll();
+}
+
 function setMenu(open, restoreFocus = false) {
   if ((document.body.dataset.menu === 'open') === open) return;
   if (open) {

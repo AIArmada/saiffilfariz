@@ -31,7 +31,10 @@ def visit(page, label, width, height):
         photo = page.locator(".v3-home-portrait").bounding_box()
         header = page.locator(".site-header--v3").bounding_box()
         assert copy and photo and header and primary and secondary
-        assert photo["y"] >= header["y"] + header["height"] - 1, f"{width}: portrait obscured by header"
+        expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
+        assert header["y"] + header["height"] <= 1, f"{width}: hidden header occupies screen"
+        assert 0 <= photo["y"] <= 2, f"{width}: unnecessary space above portrait"
+        assert page.evaluate("!document.body.hasAttribute('data-header-revealed')")
         assert photo["y"] + photo["height"] <= copy["y"] + 1, f"{width}: portrait must precede hero copy without overlap"
         assert photo["height"] >= 180, f"{width}: portrait too small"
         assert page.locator(".v3-home-portrait img").evaluate("(img) => img.complete && img.naturalWidth > 0"), "portrait failed to load"
@@ -43,11 +46,25 @@ def visit(page, label, width, height):
             assert max(primary["y"] + primary["height"], secondary["y"] + secondary["height"]) <= height + allowance, f"{width}: actions too far below first screen"
     if width == 390 and label in PRIMARY:
         page.screenshot(path=str(OUTPUT / f"phone-{label}.png"), animations="disabled")
+    if label == "home":
+        page.evaluate("window.scrollTo({top: 8, behavior: 'instant'})")
+        expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
+        expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+        page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+        expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+        assert abs(page.locator(".v3-home-portrait").bounding_box()["y"] - photo["y"]) <= 1, "header reveal shifts hero layout"
 
 
 def interactions(page):
     page.goto(BASE + "/")
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
+    page.locator(".header-home").focus()
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
+    expect(page.locator("body")).to_have_attribute("data-header-revealed", "true")
+    page.reload()
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     page.evaluate("window.scrollTo({top: 650, behavior: 'instant'})")
+    expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
     y = page.evaluate("scrollY")
     burger = page.locator("[data-burger]")
     burger.tap()
@@ -96,6 +113,7 @@ def main():
             context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, java_script_enabled=False)
             page = context.new_page()
             page.goto(BASE + "/")
+            expect(page.locator(".site-header--v3")).to_have_css("opacity", "1")
             page.locator(".mobile-fallback summary").tap()
             page.locator('.mobile-fallback a[href$="/story"]').tap()
             expect(page).to_have_url(BASE + "/story")
