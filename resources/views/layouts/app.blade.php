@@ -45,8 +45,8 @@
     @vite(['resources/css/site.css', 'resources/css/approved-v3.css', 'resources/js/app.js'], 'app')
     @livewireStyles
     <noscript><style>
-        body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:focus-within){transform:none;opacity:1}
-        body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:focus-within) :is(a,button){pointer-events:auto}
+        body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:has(:focus-visible)){transform:none;opacity:1}
+        body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:has(:focus-visible)) :is(a,button){pointer-events:auto}
         @media (max-width:900px){
             .site-header--v3 .burger{display:none}
             .mobile-fallback{display:block}

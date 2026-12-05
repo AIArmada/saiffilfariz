@@ -636,14 +636,14 @@ body[data-menu="open"] .site-header--v3 .burger { display: flex; }
     transition: transform .65s cubic-bezier(.4,0,.2,1), opacity .65s cubic-bezier(.4,0,.2,1);
   }
 }
-body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:focus-within) {
+body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:has(:focus-visible)) {
   transform: translateY(-100%);
   opacity: 0;
 }
-body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:focus-within) * {
+body:not([data-header-revealed]):not([data-menu="open"]) .site-header--v3:not(:has(:focus-visible)) * {
   pointer-events: none;
 }
-.site-header--v3:focus-within {
+.site-header--v3:has(:focus-visible) {
   transition: none;
 }
 
