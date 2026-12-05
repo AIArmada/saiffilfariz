@@ -28,7 +28,6 @@ class HomePage extends Component
             'featured' => $featured,
             'latest' => $latest,
             'recognition' => Engagements::find('matrade-celik-ai-2026-08'),
-            ],
         ]);
     }
 }
