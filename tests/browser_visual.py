@@ -44,6 +44,14 @@ def verify(page, label, route, size):
         assert art.locator("img").evaluate("(el) => getComputedStyle(el).filter") == "none"
         assert portrait.evaluate("(el) => getComputedStyle(el).opacity") == "1"
         assert portrait.evaluate("(el) => Number(getComputedStyle(el).zIndex) > Number(getComputedStyle(el.closest('.hero--connected'), '::before').zIndex)")
+        copy = page.locator(".hero__copy").bounding_box()
+        photo = portrait.bounding_box()
+        assert copy and photo
+        if size in ("mobile", "small"):
+            assert photo["y"] + photo["height"] <= copy["y"] + 1, "mobile hero portrait must precede text"
+        if size == "desktop":
+            assert photo["x"] > copy["x"], "desktop hero must retain its right-hand portrait"
+            assert portrait.evaluate("(el) => getComputedStyle(el).position") == "absolute"
     if size in ("mobile", "small") and label in ("speaking", "work", "consulting", "programmes"):
         copy = page.locator(".phero__copy").bounding_box()
         photo = page.locator(".phero__media--portrait").bounding_box()
