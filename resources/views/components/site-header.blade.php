@@ -7,8 +7,6 @@
         ['route' => 'ideas', 'label' => 'Ideas', 'also' => ['article', 'pillar']],
         ['route' => 'work', 'label' => 'Work With Me', 'also' => ['build', 'consulting']],
     ];
-    $activePage = collect($nav)->first(fn ($item) => request()->routeIs($item['route'])
-        || collect($item['also'])->contains(fn ($name) => request()->routeIs($name)));
 @endphp
 
 <header class="site-header site-header--v3">
@@ -26,13 +24,12 @@
                 <a href="{{ route($item['route']) }}" @if ($isCurrent) aria-current="page" @endif>{{ $item['label'] }}</a>
             @endforeach
         </nav>
-        <a class="header-cta" href="{{ route('work') }}#enquire">Get in touch <span aria-hidden="true">↗</span></a>
+        <a class="header-cta" href="{{ route('work') }}#enquire"><span class="header-cta__desktop">Get in touch <span aria-hidden="true">↗</span></span><span class="header-cta__mobile">Contact</span></a>
         <button type="button" class="burger" data-burger aria-expanded="false"
                 aria-controls="mobile-nav" aria-label="Open menu">
             <span class="burger__label">Menu</span>
             <span class="burger__icon" aria-hidden="true"><span></span><span></span></span>
         </button>
-        <p class="mobile-section-name" aria-hidden="true">{{ $activePage['label'] ?? 'Explore' }}</p>
     </div>
 </header>
 
@@ -60,3 +57,14 @@
 
     <a class="btn" href="mailto:{{ config('site.contact.email') }}">Email me</a>
 </nav>
+
+<noscript>
+    <details class="mobile-fallback">
+        <summary>Browse the site</summary>
+        <nav aria-label="Mobile navigation without JavaScript">
+            @foreach ($nav as $item)
+                <a href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+            @endforeach
+        </nav>
+    </details>
+</noscript>

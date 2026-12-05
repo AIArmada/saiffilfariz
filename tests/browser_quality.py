@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 from browser_visual import BASE, OUTPUT, ROUTES
 
 PRIMARY = ("home", "story", "creations", "speaking", "ideas", "work")
-VIEWPORTS = {"desktop": (1440, 900), "mobile": (390, 844)}
+VIEWPORTS = {"mobile": (390, 844), "desktop": (1440, 900)}
 AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 
