@@ -38,6 +38,16 @@ def verify(page, label, route, size):
     assert page.locator("main h1").is_visible(), f"{label}: hidden heading"
     expect(page.locator(".site-header--v3")).to_have_css("opacity", "0")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{label}: horizontal overflow"
+    if label == "creations":
+        expect(page.locator(".v3-work-hero-proof img")).to_be_visible()
+        assert page.locator(".v3-work-hero-proof img").evaluate("(img) => img.complete && img.naturalWidth > 0")
+    if label.startswith("pillar-"):
+        slug = label.removeprefix("pillar-")
+        expect(page.locator(".v3-page--topic")).to_have_attribute("data-topic", slug)
+        expect(page.locator(".v3-discipline-media img")).to_have_attribute("src", __import__("re").compile(f"/topic-{slug}\\.svg$"))
+        assert page.locator(".v3-discipline-media img").evaluate("(img) => img.complete && img.naturalWidth > 0")
+    if label == "series":
+        assert page.locator(".v3-series-hero__poster img").evaluate("(img) => img.complete && img.naturalWidth > 0")
     if label == "home":
         art = page.locator(".v3-home-art")
         portrait = page.locator(".v3-home-portrait")
@@ -57,6 +67,10 @@ def verify(page, label, route, size):
         copy = page.locator(".phero__copy").bounding_box()
         photo = page.locator(".phero__media--portrait").bounding_box()
         assert copy and photo and photo["y"] >= copy["y"] + copy["height"] - 1, f"{label}: portrait overlaps hero copy"
+    visual_assets = page.evaluate("""() => [...document.querySelectorAll('.phero, .v3-work-hero-art, .build-opening')].flatMap(el => [...getComputedStyle(el).backgroundImage.matchAll(/url\\(["']?([^"')]+)["']?\\)/g)].map(m => m[1]))""")
+    for url in visual_assets:
+        asset_response = page.request.get(url)
+        assert asset_response.ok, f"{label}: background failed to load {url}"
     if size in ("desktop", "mobile"):
         page.evaluate("""async () => {
             const images = [...document.images].filter(img => img.getClientRects().length && img.getAttribute('src'));

@@ -1,7 +1,7 @@
 <x-slot:title>{{ $shelf['name'] }} · Ideas | Saiffil Fariz</x-slot:title>
 <x-slot:description>{{ $shelf['blurb'] }}</x-slot:description>
 
-<div class="v3-page v3-page--topic">
+<div class="v3-page v3-page--topic" data-topic="{{ $shelf['slug'] }}">
     <section class="phero">
         <div class="wrap phero__inner">
             <div class="phero__copy">
@@ -11,7 +11,7 @@
                 <p class="small topic-count">{{ $posts->count() }} {{ Str::plural('piece', $posts->count()) }} on this topic.</p>
             </div>
             <div class="phero__media phero__media--wide v3-discipline-media">
-                <img class="v3-pillar__art" src="{{ asset('images/identity/discipline-'.$shelf['slug'].'.svg') }}" width="480" height="340" alt="" fetchpriority="high" decoding="async">
+                <img class="v3-pillar__art" src="{{ asset('images/identity/topic-'.$shelf['slug'].'.svg') }}" width="800" height="560" alt="" fetchpriority="high" decoding="async">
             </div>
         </div>
     </section>

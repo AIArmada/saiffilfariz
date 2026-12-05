@@ -15,8 +15,8 @@
     };
 @endphp
 
-<div>
-    <section class="phero phero--plain">
+<div class="v3-page v3-page--series">
+    <section class="phero v3-series-hero">
         <div class="wrap phero__inner">
             <div class="phero__copy">
                 <a class="crumb" href="{{ route('speaking') }}">
@@ -24,7 +24,12 @@
                 </a>
                 <h1>{{ $series['name'] }}</h1>
                 <p class="lede">{{ $series['lede'] }}</p>
+                <a class="btn btn--ghost v3-series-hero__link" href="#wall">Explore the original posters <span aria-hidden="true">↓</span></a>
             </div>
+            <figure class="v3-series-hero__poster">
+                <x-photo name="poster-mmu-facing-a-real-business-2019-01-29" alt="Original 2019 business teaching session poster" sizes="(max-width: 720px) 70vw, 320px" :eager="true" />
+                <figcaption>From the business teaching archive</figcaption>
+            </figure>
         </div>
     </section>
 
