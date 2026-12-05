@@ -1,6 +1,6 @@
 <x-slot:description>Improve business processes with AI, useful software and integrations. Work with Saiffil Fariz to connect the people, the work and a clear outcome.</x-slot:description>
 
-<div>
+<div class="v3-page v3-page--consulting">
     <section class="phero">
         <div class="wrap phero__inner">
             <div class="phero__copy">
@@ -12,9 +12,9 @@
                     <a class="btn btn--ghost" href="#shapes">How engagements work</a>
                 </div>
             </div>
-            <div class="phero__media">
+            <div class="phero__media phero__media--portrait v3-consulting-portrait">
                 <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit"
-                         sizes="(max-width: 900px) 100vw, 44vw" :eager="true" />
+                         sizes="(max-width: 480px) 65vw, (max-width: 720px) 70vw, 44vw" :eager="true" />
             </div>
         </div>
     </section>

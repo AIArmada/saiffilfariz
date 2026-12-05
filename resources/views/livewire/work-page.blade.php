@@ -15,7 +15,7 @@
             </div>
             <div class="phero__media phero__media--portrait v3-contact-portrait">
                 <x-photo name="profile-bluevest" alt="Saiffil Fariz in a blue vest, ready to talk"
-                         sizes="(max-width: 900px) 100vw, 44vw" :eager="true" class="cutout-top" />
+                         sizes="(max-width: 480px) 65vw, (max-width: 720px) 70vw, 44vw" :eager="true" class="cutout-top" />
             </div>
         </div>
     </section>

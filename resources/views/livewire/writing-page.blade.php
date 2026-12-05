@@ -36,6 +36,7 @@
         </div>
     </section>
 
+    <div class="v3-ideas-index">
     <div class="wrap filters-wrap">
         @if (! empty(config('site.learning_paths')))
         <section aria-label="Learning paths">
@@ -108,6 +109,7 @@
                 <a class="link" href="{{ route('ideas') }}">Clear filters</a>
             @endif
         </div>
+    </div>
     </div>
 
     <section class="section section--tight section--journal">

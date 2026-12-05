@@ -1,6 +1,6 @@
 <x-slot:description>Practical AI keynotes and workshops grounded in building software, running a business and teaching people. Invite Saiffil Fariz to speak to your team.</x-slot:description>
 
-<div>
+<div class="v3-page v3-page--speaking-service">
     <section class="phero">
         <div class="wrap phero__inner">
             <div class="phero__copy">
@@ -13,7 +13,7 @@
                     <a class="btn btn--ghost" href="{{ route('speaking') }}">See past sessions</a>
                 </div>
             </div>
-            <div class="phero__media">
+            <div class="phero__media phero__media--wide">
                 <x-photo name="talk-jdn-ai-evolution-posdigicert" alt="AI Evolution Program engagement photograph"
                          sizes="(max-width: 900px) 100vw, 44vw" :eager="true" />
             </div>

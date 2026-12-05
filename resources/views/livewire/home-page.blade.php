@@ -4,7 +4,7 @@
             <x-photo name="editorial-confluence-v1" alt="" sizes="100vw" :eager="true" />
         </div>
         <div class="v3-home-portrait">
-            <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit" sizes="(max-width: 720px) 75vw, 44vw" :eager="true" />
+            <x-photo name="profile-charcoalgrey" alt="Saiffil Fariz in a charcoal suit" sizes="(max-width: 720px) 60vw, 44vw" :eager="true" />
         </div>
         <div class="wrap hero__inner">
             <div class="hero__copy">
@@ -112,18 +112,6 @@
         </div>
     </section>
 
-    <section class="section section--tight section--pine" aria-labelledby="home-programmes-heading">
-        <div class="wrap head">
-            <div>
-                <p class="label accent">Speaking & learning</p>
-                <h2 id="home-programmes-heading">Make difficult ideas practical.</h2>
-            </div>
-            <div>
-                <p class="body">Explore talks, workshops and programmes designed around real work, genuine understanding and useful next steps.</p>
-                <a class="btn btn--primary" href="{{ route('programmes') }}">Explore programmes <span aria-hidden="true">→</span></a>
-            </div>
-        </div>
-    </section>
 
     <section class="band section--paper v3-personal-band">
         <div class="band__media">

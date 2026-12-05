@@ -31,7 +31,7 @@
                     </div>
                     @if (isset($chapter['photo']) && ! ($documentary && $chapter['key'] === 'curiosity'))
                         <figure class="v3-journey__photo">
-                            <x-photo :name="$chapter['photo']" :alt="$chapter['alt']" sizes="(max-width: 720px) 100vw, 38vw" />
+                            <x-photo :name="$chapter['photo']" :alt="$chapter['alt']" :sizes="$documentary ? '(max-width: 720px) 100vw, 38vw' : '(max-width: 380px) 100vw, (max-width: 720px) 42vw, (max-width: 1100px) 30vw, 18vw'" />
                             <figcaption>{{ $chapter['caption'] }}</figcaption>
                         </figure>
                     @elseif (isset($chapter['project']))
