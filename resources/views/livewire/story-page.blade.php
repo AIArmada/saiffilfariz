@@ -6,28 +6,14 @@
             <div class="phero__copy">
                 <p class="phero__eyebrow">A story that starts in 1989</p>
                 <h1>My story.</h1>
+                <p class="editorial-subtitle">Curiosity came <em>first.</em></p>
                 <p class="lede">I am curious about how things work and stubborn about making them useful. My first contact with technology was a VTech Talking WhizKid in 1989. I went online in 1996. Today, I connect AI, business and people through the software and creative work I make, the rooms I teach in and the teams I work with.</p>
             </div>
-            <div class="phero__media phero__media--portrait life-portrait">
-                <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
-                         sizes="(max-width: 720px) min(90vw, 440px), 440px" :eager="true" />
-            </div>
-        </div>
-    </section>
-
-    <section class="life-prologue" aria-label="The beginning of the story">
-        <div class="wrap life-prologue__inner">
-            <figure class="life-prologue__photo">
-                <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil with his Talking WhizKid in 1989" sizes="(max-width: 720px) 100vw, 42vw" />
-                <figcaption>From the personal archive · 1989</figcaption>
+            <figure class="life-portrait">
+                <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil Fariz as a young boy with his VTech Talking WhizKid, 1989"
+                         sizes="(max-width: 720px) 100vw, 45vw" :eager="true" />
+                <figcaption class="caption">From the personal archive · 1989 · The actual machine from this story.</figcaption>
             </figure>
-            <div class="life-prologue__copy">
-                <p class="label">The first chapter</p>
-                <p class="life-prologue__year" aria-hidden="true">1989.</p>
-                <h2>Curiosity came first.</h2>
-                <p class="body">Long before the businesses, the software and the rooms full of learners, there was a small computer and a lot of questions.</p>
-                <a class="link" href="#first-contact">Read the story <span aria-hidden="true">↓</span></a>
-            </div>
         </div>
     </section>
 
@@ -54,18 +40,10 @@
 
     <section class="section" id="first-contact">
         <div class="wrap split">
-            <div class="origin-archive">
-                <figure class="origin-photo origin-photo--personal">
-                    <div class="origin-photo__image">
-                        <x-photo name="story-saiffil-whizkid-1989-v1"
-                                 alt="Saiffil Fariz as a young boy sitting on the floor with a VTech Talking WhizKid, 1989"
-                                 sizes="(max-width: 720px) 100vw, 552px" />
-                    </div>
-                    <figcaption class="caption">
-                        Saiffil with the Talking WhizKid, 1989. The actual machine from this story.
-                        Personal photograph.
-                    </figcaption>
-                </figure>
+            <div class="life-origin">
+                <p class="label">The first chapter</p>
+                <p class="life-origin__year">1989.</p>
+                <p class="life-origin__note">Before the internet. Before the business. Before the work.</p>
             </div>
             <div class="stack">
                 <p class="label accent">1989 · The first encounter</p>
@@ -428,7 +406,7 @@
 
     <section class="band">
         <div class="band__media">
-            <x-photo name="profile-bluevest" alt="Saiffil Fariz in a blue vest"
+            <x-photo name="profile-navyblue" alt="Saiffil Fariz in navy blue"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">

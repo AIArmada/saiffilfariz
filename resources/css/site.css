@@ -1173,15 +1173,15 @@ body[data-topic="character"] .phero--topic { background: #F5E9DF; --accent: #754
 .journey-chapter__copy h3 { margin: 12px 0; color: #fff; font-family: var(--serif); font-size: clamp(25px,3vw,42px); line-height: 1.1; letter-spacing: -.04em; }
 .journey-chapter__copy p:not(.label) { font-size: 14px; line-height: 1.65; color: #d4d6d8; }
 .journey-chapter__copy .link { margin-top: 15px; color: var(--journey-accent); }
-.life-prologue { background: #eae0d8; color: #231c18; padding: clamp(40px,6vw,84px) 0; }
-.life-prologue__inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(28px,7vw,100px); }
-.life-prologue__photo { margin: 0; }
-.life-prologue__photo img { display: block; width: 100%; height: auto; border: 10px solid #fff; box-shadow: 0 18px 30px #62442b24; }
-.life-prologue__photo figcaption { font-size: 12px; color: #57463a; margin-top: 12px; }
-.life-prologue__year { color: #80513b; font-family: var(--serif); font-size: clamp(72px,13vw,180px); line-height: .92; letter-spacing: -.08em; margin: 12px 0 22px; }
-.life-prologue__copy h2 { font-family: var(--serif); }
-.life-prologue__copy .body { margin-top: 12px; color: #51463e; max-width: 42ch; }
-.life-prologue__copy .link { margin-top: 18px; color: #633d2c; }
+.phero--life .phero__inner { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.life-portrait { margin: 0; min-width: 0; }
+.life-portrait img { display: block; width: 100%; height: auto; border: clamp(5px,1vw,12px) solid #fff; box-shadow: 0 18px 35px #62442b24; }
+.life-portrait .caption { margin-top: 12px; color: #57463a; }
+#first-contact { background: #f6efea; }
+.life-origin { min-width: 0; padding: 28px 0; border-block: 1px solid #d9c8bb; }
+.life-origin .label { color: #80513b; }
+.life-origin__year { color: #80513b; font-family: var(--serif); font-size: clamp(72px,13vw,180px); line-height: .92; letter-spacing: -.08em; margin: 12px 0 22px; }
+.life-origin__note { color: #57463a; font-family: var(--serif); font-size: clamp(20px,2.4vw,30px); max-width: 20ch; }
 .editorial-subtitle { margin-top: 18px; max-width: 22ch; font-family: var(--serif); font-size: clamp(25px,3.2vw,43px); line-height: 1.15; letter-spacing: -.035em; color: var(--ink); }
 .editorial-subtitle em { font-weight: 400; color: var(--accent); }
 .editorial-work-opening { padding-bottom: 42px; }
@@ -1210,11 +1210,11 @@ body[data-topic="character"] .phero--topic { background: #F5E9DF; --accent: #754
   .editorial-journey__layout { grid-template-columns: minmax(0,1fr); }
   .editorial-journey__index { position: static; }
   .editorial-journey__nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
-  .editorial-journey__art { display: none; }
+  .editorial-journey__art { width: min(100%,240px); }
 }
 @media (max-width: 720px) {
   .editorial-journey__chapters { gap: 32px; }
-  .journey-chapter, .life-prologue__inner { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .journey-chapter, .phero--life .phero__inner { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .journey-chapter__media img { aspect-ratio: 16 / 10; }
   .editorial-journey__nav { grid-template-columns: minmax(0,1fr); }
   .work-preview-strip { grid-template-columns: minmax(0,1fr); }
@@ -1225,7 +1225,7 @@ body[data-topic="character"] .phero--topic { background: #F5E9DF; --accent: #754
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .journey-chapter__media img, .life-prologue__photo img { animation: editorial-arrival linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .journey-chapter__media img { animation: editorial-arrival linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     @keyframes editorial-arrival { from { opacity: .72; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   }
 }

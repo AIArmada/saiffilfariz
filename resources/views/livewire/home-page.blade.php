@@ -19,8 +19,6 @@
         </div>
     </section>
 
-    <x-editorial-journey />
-
     <section class="connection-rail" aria-label="Explore the five disciplines">
         <div class="wrap connection-rail__intro"><p>Five disciplines. One perspective.</p></div>
         <nav class="connection-rail__links" aria-label="Five disciplines">
@@ -33,6 +31,8 @@
             @endforeach
         </nav>
     </section>
+
+    <x-editorial-journey />
 
     <section class="strip identity-facts">
         <div class="wrap strip__grid">
@@ -121,7 +121,7 @@
 
     <section class="band section--paper">
         <div class="band__media">
-            <x-photo name="story-saiffil-whizkid-1989-v1" alt="Saiffil with his Talking WhizKid in 1989"
+            <x-photo name="profile-ornatebatikshirt" alt="Saiffil Fariz in a batik shirt"
                      sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div class="band__copy">

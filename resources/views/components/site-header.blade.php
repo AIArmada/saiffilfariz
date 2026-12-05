@@ -1,11 +1,11 @@
 @php
     $nav = [
         ['route' => 'home', 'label' => 'Home', 'also' => []],
-        ['route' => 'story', 'label' => 'About me', 'also' => []],
+        ['route' => 'story', 'label' => 'My story', 'also' => []],
         ['route' => 'creations', 'label' => 'Creations', 'also' => ['creation']],
-        ['route' => 'speaking', 'label' => 'Past sessions', 'also' => ['talk', 'series']],
+        ['route' => 'speaking', 'label' => 'Speaking & learning', 'also' => ['talk', 'series', 'speaking-service', 'programmes']],
         ['route' => 'ideas', 'label' => 'Ideas', 'also' => ['article', 'pillar']],
-        ['route' => 'work', 'label' => 'Work together', 'also' => ['build', 'speaking-service', 'programmes', 'consulting']],
+        ['route' => 'work', 'label' => 'Work together', 'also' => ['build', 'consulting']],
     ];
 @endphp
 

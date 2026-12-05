@@ -68,6 +68,30 @@ def verify(page, label, route, size):
     assert not errors, f"{label}: browser errors {errors}"
 
 
+def verify_motion(browser):
+    context = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="no-preference")
+    page = context.new_page()
+    response = page.goto(BASE + "/", wait_until="load")
+    assert response and response.ok
+    assert page.locator("[data-journey-chapter]").count() == 5
+    link = page.locator(".editorial-journey__nav a").nth(1)
+    link.click()
+    expect(link).to_have_attribute("aria-current", "location")
+    assert page.evaluate("location.hash") == "#journey-building"
+    if page.evaluate("CSS.supports('animation-timeline: view()')"):
+        assert page.locator(".journey-chapter__media img").first.evaluate("(img) => getComputedStyle(img).animationName") == "editorial-arrival"
+    context.close()
+
+    context = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    page = context.new_page()
+    response = page.goto(BASE + "/", wait_until="load")
+    assert response and response.ok
+    for chapter in page.locator("[data-journey-chapter]").all():
+        assert chapter.is_visible()
+    context.close()
+    print("PASS normal motion and no-JavaScript journey", flush=True)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
@@ -82,6 +106,7 @@ def main():
                 finally:
                     page.close()
             context.close()
+        verify_motion(browser)
         browser.close()
 
 
