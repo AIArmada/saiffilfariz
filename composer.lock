@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fbc6711dd6fbbb761d6bd064ffd89182",
+    "content-hash": "0ebfdd4b6dce2a04715d7feb08f16af6",
     "packages": [
         {
             "name": "aiarmada/commerce-support",
@@ -14317,7 +14317,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.5"
+        "php": "^8.6"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

@@ -9,7 +9,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "aiarmada/commerce-support": "dev-main@dev",
         "aiarmada/filament-signals": "dev-main@dev",
         "aiarmada/signals": "dev-main@dev",
