@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/AIArmada/commerce-support.git",
-                "reference": "fabd6e5290c05e82fa27321f9919c8bdff828544"
+                "reference": "19081caaf07225dd6273b8947585e5536c06b540"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AIArmada/commerce-support/zipball/fabd6e5290c05e82fa27321f9919c8bdff828544",
-                "reference": "fabd6e5290c05e82fa27321f9919c8bdff828544",
+                "url": "https://api.github.com/repos/AIArmada/commerce-support/zipball/19081caaf07225dd6273b8947585e5536c06b540",
+                "reference": "19081caaf07225dd6273b8947585e5536c06b540",
                 "shasum": ""
             },
             "require": {
@@ -32,7 +32,7 @@
                 "lorisleiva/laravel-actions": "^2.13.0",
                 "nunomaduro/essentials": "^1.2.0",
                 "owen-it/laravel-auditing": "^14.0.7",
-                "php": "^8.5",
+                "php": "^8.6",
                 "spatie/laravel-activitylog": "^5.1.6",
                 "spatie/laravel-data": "^4.23.1",
                 "spatie/laravel-health": "^1.42.0",
@@ -80,7 +80,7 @@
                 "issues": "https://github.com/aiarmada/commerce/issues",
                 "source": "https://github.com/aiarmada/commerce"
             },
-            "time": "2026-12-07T11:50:31+00:00",
+            "time": "2026-12-07T13:38:45+00:00",
             "published-time": "2026-12-07T11:50:47+00:00"
         },
         {
@@ -89,19 +89,19 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/AIArmada/filament-signals.git",
-                "reference": "bbbd0e6ba27c9c3dcca1c48a0ebac5a80ddbdbe7"
+                "reference": "f14df730fc01c3dd56d5028e36e95a2f2d082be4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AIArmada/filament-signals/zipball/bbbd0e6ba27c9c3dcca1c48a0ebac5a80ddbdbe7",
-                "reference": "bbbd0e6ba27c9c3dcca1c48a0ebac5a80ddbdbe7",
+                "url": "https://api.github.com/repos/AIArmada/filament-signals/zipball/f14df730fc01c3dd56d5028e36e95a2f2d082be4",
+                "reference": "f14df730fc01c3dd56d5028e36e95a2f2d082be4",
                 "shasum": ""
             },
             "require": {
                 "aiarmada/commerce-support": "self.version",
                 "aiarmada/signals": "self.version",
                 "filament/filament": "^5.12.5",
-                "php": "^8.5"
+                "php": "^8.6"
             },
             "default-branch": true,
             "type": "library",
@@ -139,7 +139,7 @@
                 "issues": "https://github.com/AIArmada/filament-signals/issues",
                 "source": "https://github.com/AIArmada/filament-signals/tree/main"
             },
-            "time": "2026-12-07T11:46:48+00:00",
+            "time": "2026-12-07T13:46:51+00:00",
             "published-time": "2026-12-07T11:46:53+00:00"
         },
         {
@@ -148,18 +148,18 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/AIArmada/signals.git",
-                "reference": "4086d234020736d5c672869a12069399ee61f6dc"
+                "reference": "7adf93c711579d84b70281dbaad18e522da29014"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AIArmada/signals/zipball/4086d234020736d5c672869a12069399ee61f6dc",
-                "reference": "4086d234020736d5c672869a12069399ee61f6dc",
+                "url": "https://api.github.com/repos/AIArmada/signals/zipball/7adf93c711579d84b70281dbaad18e522da29014",
+                "reference": "7adf93c711579d84b70281dbaad18e522da29014",
                 "shasum": ""
             },
             "require": {
                 "aiarmada/commerce-support": "self.version",
                 "matomo/device-detector": "^6.5.2",
-                "php": "^8.5"
+                "php": "^8.6"
             },
             "suggest": {
                 "aiarmada/growth": "Optional integration"
@@ -200,7 +200,7 @@
                 "issues": "https://github.com/AIArmada/signals/issues",
                 "source": "https://github.com/AIArmada/signals/tree/main"
             },
-            "time": "2026-12-05T07:12:52+00:00",
+            "time": "2026-12-07T13:47:02+00:00",
             "published-time": "2026-12-05T07:12:56+00:00"
         },
         {
