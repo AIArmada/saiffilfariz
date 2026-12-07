@@ -317,10 +317,24 @@ document.querySelectorAll('[data-cinematic-journey]').forEach((journey) => {
     if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
-  links.forEach((link) => link.addEventListener('click', () => activate(link.hash.slice(1))));
+  let selected = null;
+  const visible = new Set();
+  links.forEach((link) => link.addEventListener('click', () => {
+    selected = chapters.find((chapter) => '#' + chapter.id === link.hash) ?? null;
+    if (selected) activate(selected.id);
+  }));
   const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting);
-    if (visible.length) activate(visible[visible.length - 1].target.id);
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    if (selected) {
+      const bounds = selected.getBoundingClientRect();
+      if (bounds.bottom > 0 && bounds.top < window.innerHeight) return;
+      selected = null;
+    }
+    const active = chapters.find((chapter) => visible.has(chapter));
+    if (active) activate(active.id);
   }, { rootMargin: '-20% 0px -50% 0px' });
   chapters.forEach((chapter) => observer.observe(chapter));
 });
