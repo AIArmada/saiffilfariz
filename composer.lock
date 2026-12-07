@@ -148,12 +148,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/AIArmada/signals.git",
-                "reference": "7adf93c711579d84b70281dbaad18e522da29014"
+                "reference": "5d94f28016b6641a607d6d077d4f569a645ea344"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AIArmada/signals/zipball/7adf93c711579d84b70281dbaad18e522da29014",
-                "reference": "7adf93c711579d84b70281dbaad18e522da29014",
+                "url": "https://api.github.com/repos/AIArmada/signals/zipball/5d94f28016b6641a607d6d077d4f569a645ea344",
+                "reference": "5d94f28016b6641a607d6d077d4f569a645ea344",
                 "shasum": ""
             },
             "require": {
@@ -200,7 +200,7 @@
                 "issues": "https://github.com/AIArmada/signals/issues",
                 "source": "https://github.com/AIArmada/signals/tree/main"
             },
-            "time": "2026-12-07T13:47:02+00:00",
+            "time": "2026-12-07T17:36:10+00:00",
             "published-time": "2026-12-05T07:12:56+00:00"
         },
         {
