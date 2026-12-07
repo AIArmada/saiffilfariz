@@ -5,14 +5,21 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use AIArmada\CommerceSupport\Middleware\SetExplicitGlobalOwnerContext;
+use AIArmada\CommerceSupport\Support\OwnerContext;
+use AIArmada\Signals\Features\Ingestion\Api\BrowserPropertyResolver;
+use AIArmada\Signals\Features\Ingestion\Models\TrackedProperty;
 use Composer\Autoload\ClassLoader;
 use FilesystemIterator;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use Tests\TestCase;
 
 final class CommerceNativeContractTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_signals_uses_current_native_configuration_and_middleware(): void
     {
         self::assertFalse(config('signals.owner.enabled'));
@@ -23,6 +30,38 @@ final class CommerceNativeContractTest extends TestCase
         self::assertTrue(config('signals.integrations.browser.interaction_tracking.inline_attributes.enabled'));
         self::assertIsArray(config('signals.ingestion.browser.event_allowlist'));
         self::assertContains(SetExplicitGlobalOwnerContext::class, app('router')->getMiddlewareGroups()['web']);
+    }
+
+    public function test_browser_resolves_the_configured_property_in_explicit_global_context(): void
+    {
+        config(['signals.integrations.browser.enabled' => true]);
+        config(['signals.integrations.browser.tracked_property.id' => null]);
+        config(['signals.integrations.browser.tracked_property.slug' => 'contract-browser']);
+        config(['signals.integrations.browser.tracked_property.auto_create' => true]);
+
+        OwnerContext::withOwner(null, function (): void {
+            TrackedProperty::query()->create([
+                'name' => 'Unrelated property',
+                'slug' => 'contract-unrelated',
+                'type' => 'website',
+                'timezone' => 'UTC',
+                'currency' => 'MYR',
+                'is_active' => true,
+            ]);
+        });
+
+        Route::middleware('web')->get('/commerce-contract/browser', function (): array {
+            $property = app(BrowserPropertyResolver::class)->resolve();
+
+            return ['global' => OwnerContext::isExplicitGlobal(), 'property_id' => $property?->id];
+        });
+
+        $response = $this->getJson('/commerce-contract/browser')->assertOk()->assertJsonPath('global', true);
+        $property = TrackedProperty::query()->where('slug', 'contract-browser')->firstOrFail();
+
+        $response->assertJsonPath('property_id', (string) $property->getKey());
+        $this->assertNull($property->owner_type);
+        $this->assertNull($property->owner_id);
     }
 
     public function test_explicit_commerce_source_references_resolve_to_installed_packages(): void
