@@ -101,9 +101,6 @@ jobs:
           test -f public/app/manifest.json
           grep -q 'resources/css/approved-v3.css' public/app/manifest.json
 
-      - name: Commerce source inventory (temporary audit)
-        run: php tools/commerce-source-inventory.php
-
       - name: Tests
         run: composer test
 
