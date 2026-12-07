@@ -3,7 +3,7 @@
 namespace App\Providers\Filament;
 
 use AIArmada\FilamentSignals\FilamentSignalsPlugin;
-use App\Http\Middleware\SignalsOwnerContext;
+use AIArmada\CommerceSupport\Middleware\SetExplicitGlobalOwnerContext;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -51,7 +51,7 @@ class AdminPanelProvider extends PanelProvider
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
                 AuthenticateSession::class,
-                SignalsOwnerContext::class,
+                SetExplicitGlobalOwnerContext::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
                 SubstituteBindings::class,

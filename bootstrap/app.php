@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Middleware\SignalsOwnerContext;
+use AIArmada\CommerceSupport\Middleware\SetExplicitGlobalOwnerContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,9 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Single-owner site: analytics always runs in explicit global
-        // context, including Livewire updates which bypass panel routes.
-        $middleware->appendToGroup('web', SignalsOwnerContext::class);
+        $middleware->appendToGroup('web', SetExplicitGlobalOwnerContext::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
