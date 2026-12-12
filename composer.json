@@ -6,23 +6,23 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.6",
         "aiarmada/commerce-support": "dev-main@dev",
         "aiarmada/filament-signals": "dev-main@dev",
         "aiarmada/signals": "dev-main@dev",
-        "laravel/framework": "^13.17",
-        "laravel/tinker": "^3.0",
-        "livewire/livewire": "^4.0"
+        "laravel/framework": "^13.46.0",
+        "laravel/tinker": "^3.2.0",
+        "livewire/livewire": "^4.4.12"
     },
     "require-dev": {
-        "fakerphp/faker": "^1.23",
-        "laravel/boost": "^2.10",
-        "laravel/pail": "^1.2.5",
-        "laravel/pao": "^1.0.6",
-        "laravel/pint": "^1.27",
-        "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^12.5.12"
+        "fakerphp/faker": "^1.24.1",
+        "laravel/boost": "^2.11.1",
+        "laravel/pail": "^1.3.0",
+        "laravel/pao": "^1.1.6",
+        "laravel/pint": "^1.32.3",
+        "mockery/mockery": "^1.6.15",
+        "nunomaduro/collision": "^8.9.6",
+        "phpunit/phpunit": "^13.5.2"
     },
     "autoload": {
         "psr-4": {

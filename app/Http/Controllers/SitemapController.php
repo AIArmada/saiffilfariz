@@ -48,7 +48,7 @@ class SitemapController extends Controller
             $urls->push(['loc' => route('pillar', $pillar['slug']), 'priority' => '0.5']);
         }
 
-        $xml = view('sitemap', ['urls' => $urls])->render();
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".view('sitemap', ['urls' => $urls])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml']);
     }
@@ -57,7 +57,7 @@ class SitemapController extends Controller
     {
         $posts = Post::query()->published()->latest('published_at')->take(20)->get();
 
-        $xml = view('feed', ['posts' => $posts])->render();
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".view('feed', ['posts' => $posts])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/rss+xml']);
     }
