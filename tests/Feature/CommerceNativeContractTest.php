@@ -6,7 +6,10 @@ namespace Tests\Feature;
 
 use AIArmada\CommerceSupport\Middleware\SetExplicitGlobalOwnerContext;
 use AIArmada\CommerceSupport\Support\OwnerContext;
+use AIArmada\Signals\Features\Ingestion\Api\BrowserConsentCookie;
 use AIArmada\Signals\Features\Ingestion\Api\BrowserPropertyResolver;
+use AIArmada\Signals\Features\Ingestion\Models\SignalConsent;
+use AIArmada\Signals\Features\Ingestion\Models\SignalInbox;
 use AIArmada\Signals\Features\Ingestion\Models\TrackedProperty;
 use Composer\Autoload\ClassLoader;
 use FilesystemIterator;
@@ -62,6 +65,41 @@ final class CommerceNativeContractTest extends TestCase
         $response->assertJsonPath('property_id', (string) $property->getKey());
         $this->assertNull($property->owner_type);
         $this->assertNull($property->owner_id);
+    }
+
+    public function test_public_analytics_requires_explicit_consent_and_withdrawal_fences_batches(): void
+    {
+        $this->withoutVite();
+        $preferences = route('signals.consent.show');
+        $page = route('story');
+
+        $this->get($page)->assertOk()->assertSee($preferences)->assertDontSee('data-signals-tracker', false);
+        $this->get($preferences)->assertOk()->assertSee('not allowed');
+        $this->post($preferences, ['decision' => 'deny'])->assertRedirect($preferences);
+        self::assertSame(0, SignalConsent::query()->count());
+
+        $response = $this->post($preferences, ['decision' => 'allow'])->assertRedirect($preferences);
+        $property = TrackedProperty::query()->where('slug', 'saiffilfariz-website')->sole();
+        $name = BrowserConsentCookie::nameFor($property->id);
+        $cookie = $response->getCookie($name);
+        self::assertNotNull($cookie);
+        self::assertTrue($cookie->isHttpOnly());
+        $grant = SignalConsent::query()->sole();
+        self::assertSame(['analytics'], $grant->purposes);
+
+        $this->withCookie($name, $cookie->getValue())->get($preferences)->assertOk()->assertSee('currently allowed');
+        $this->get($page)->assertOk()->assertSee('data-signals-tracker', false)->assertDontSee($cookie->getValue(), false);
+
+        $event = ['event_name' => 'custom.site.consent_probe', 'idempotency_key' => 'site-consent-1', 'consent_revision' => $grant->revision()];
+        $this->withCredentials()->postJson(route('signals.collect.browser-batch'), ['write_key' => $property->write_key, 'events' => [$event]])
+            ->assertAccepted()->assertJsonPath('receipts.0.status', 'pending');
+
+        $this->post($preferences, ['decision' => 'deny'])->assertRedirect($preferences)->assertCookieExpired($name);
+        self::assertSame('withdrawn', $grant->fresh()->status);
+        self::assertSame('discarded', SignalInbox::query()->sole()->status);
+        $this->withCredentials()->postJson(route('signals.collect.browser-batch'), ['write_key' => $property->write_key, 'events' => [[...$event, 'idempotency_key' => 'site-consent-2']]])
+            ->assertAccepted()->assertJsonPath('receipts.0.code', 'consent_denied');
+        $this->get($page)->assertOk()->assertDontSee('data-signals-tracker', false);
     }
 
     public function test_explicit_commerce_source_references_resolve_to_installed_packages(): void
