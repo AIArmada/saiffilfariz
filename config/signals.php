@@ -12,6 +12,14 @@ return [
         'browser' => [
             'enabled' => true,
             'consent' => ['enabled' => true],
+            'auto_register_middleware' => true,
+            'middleware_group' => 'web',
+            'auto_inject' => true,
+            'interaction_tracking' => [
+                'enabled' => true,
+                'include_rules_without_selector' => false,
+                'inline_attributes' => ['enabled' => true],
+            ],
             'tracked_property' => [
                 'auto_create' => true,
                 'slug' => 'saiffilfariz-website',
