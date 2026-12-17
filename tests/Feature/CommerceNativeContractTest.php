@@ -11,10 +11,12 @@ use AIArmada\Signals\Features\Ingestion\Api\BrowserPropertyResolver;
 use AIArmada\Signals\Features\Ingestion\Models\SignalConsent;
 use AIArmada\Signals\Features\Ingestion\Models\SignalInbox;
 use AIArmada\Signals\Features\Ingestion\Models\TrackedProperty;
+use AIArmada\Signals\Features\Reporting\Models\SignalProjectionWork;
 use Composer\Autoload\ClassLoader;
 use FilesystemIterator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schedule;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use Tests\TestCase;
@@ -100,6 +102,71 @@ final class CommerceNativeContractTest extends TestCase
         $this->withCredentials()->postJson(route('signals.collect.browser-batch'), ['write_key' => $property->write_key, 'events' => [[...$event, 'idempotency_key' => 'site-consent-2']]])
             ->assertAccepted()->assertJsonPath('receipts.0.code', 'consent_denied');
         $this->get($page)->assertOk()->assertDontSee('data-signals-tracker', false);
+    }
+
+    public function test_tracker_renders_on_public_pages_but_not_admin_pages_with_valid_consent(): void
+    {
+        $this->withoutVite();
+        [, $name, $value] = $this->grantAnalyticsConsent();
+
+        $this->withCookie($name, $value)
+            ->get(route('story'))
+            ->assertOk()
+            ->assertSee('data-signals-tracker', false);
+
+        $this->withCookie($name, $value)
+            ->get('/admin/login')
+            ->assertOk()
+            ->assertDontSee('data-signals-tracker', false);
+    }
+
+    public function test_scheduled_processing_moves_inbox_from_pending_to_processed_and_drains_projections(): void
+    {
+        $this->withoutVite();
+        [$property, $name, $value, $grant] = $this->grantAnalyticsConsent();
+
+        $this->artisan('schedule:list')->assertSuccessful();
+
+        $commands = collect(Schedule::events())
+            ->map(static fn ($event): string => (string) $event->command);
+        self::assertTrue($commands->contains(static fn (string $command): bool => str_contains($command, 'signals:process-inbox')));
+        self::assertTrue($commands->contains(static fn (string $command): bool => str_contains($command, 'signals:process-projections')));
+
+        $event = ['event_name' => 'custom.site.consent_probe', 'idempotency_key' => 'site-processing-1', 'consent_revision' => $grant->revision()];
+        $this->withCookie($name, $value)
+            ->withCredentials()
+            ->postJson(route('signals.collect.browser-batch'), ['write_key' => $property->write_key, 'events' => [$event]])
+            ->assertAccepted()
+            ->assertJsonPath('receipts.0.status', 'pending');
+
+        $receipt = SignalInbox::query()->sole();
+        self::assertSame('pending', $receipt->status);
+
+        $this->artisan('signals:process-inbox')->assertSuccessful();
+
+        $receipt->refresh();
+        self::assertSame('processed', $receipt->status);
+        self::assertNotNull($receipt->event_id);
+        self::assertGreaterThan(0, SignalProjectionWork::query()->count());
+
+        $this->artisan('signals:process-projections')->assertSuccessful();
+
+        self::assertSame(0, SignalProjectionWork::query()->count());
+    }
+
+    /**
+     * @return array{0: TrackedProperty, 1: string, 2: string, 3: SignalConsent}
+     */
+    private function grantAnalyticsConsent(): array
+    {
+        $preferences = route('signals.consent.show');
+        $response = $this->post($preferences, ['decision' => 'allow'])->assertRedirect($preferences);
+        $property = TrackedProperty::query()->where('slug', 'saiffilfariz-website')->sole();
+        $name = BrowserConsentCookie::nameFor($property->id);
+        $cookie = $response->getCookie($name);
+        self::assertNotNull($cookie);
+
+        return [$property, $name, $cookie->getValue(), SignalConsent::query()->sole()];
     }
 
     public function test_explicit_commerce_source_references_resolve_to_installed_packages(): void

@@ -14,7 +14,7 @@ return [
             'consent' => ['enabled' => true],
             'auto_register_middleware' => true,
             'middleware_group' => 'web',
-            'auto_inject' => true,
+            'auto_inject' => false,
             'interaction_tracking' => [
                 'enabled' => true,
                 'include_rules_without_selector' => false,

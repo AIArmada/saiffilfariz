@@ -121,6 +121,9 @@ jobs:
           test -f public/app/manifest.json
           grep -q 'resources/css/approved-v3.css' public/app/manifest.json
 
+      - name: Frontend dependency security audit
+        run: npm audit --audit-level=high
+
       - name: Tests
         run: composer test
 

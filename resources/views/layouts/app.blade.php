@@ -68,5 +68,6 @@
     <x-site-footer />
 
     @livewireScripts
+    @signalsTracker
 </body>
 </html>
