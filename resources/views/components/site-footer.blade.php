@@ -21,6 +21,7 @@
                 <a href="{{ route('creations') }}">My Work</a>
                 <a href="{{ route('speaking') }}">Speaking & Learning</a>
                 <a href="{{ route('ideas') }}">Ideas</a>
+                <a href="{{ route('signals.consent.show') }}">Analytics preferences</a>
             </div>
 
             <div>

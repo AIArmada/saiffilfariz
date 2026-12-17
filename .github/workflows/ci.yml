@@ -15,6 +15,11 @@ concurrency:
 
 jobs:
   verify:
+    name: Verify (${{ matrix.commerce_source }})
+    strategy:
+      fail-fast: false
+      matrix:
+        commerce_source: [published, candidate]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
@@ -89,8 +94,23 @@ jobs:
           mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views} storage/logs
           test -f .env || cp .env.example .env
 
-      - name: Install Composer dependencies
+      - name: Install published Composer dependencies
+        if: matrix.commerce_source == 'published'
         run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Verify exact Commerce candidate sources
+        if: matrix.commerce_source == 'candidate'
+        run: |
+          revision=$(cat .github/commerce-revision)
+          git init ../commerce
+          git -C ../commerce remote add origin https://github.com/AIArmada/commerce.git
+          git -C ../commerce fetch --depth 1 origin "$revision"
+          git -C ../commerce checkout --detach FETCH_HEAD
+          test "$(git -C ../commerce rev-parse HEAD)" = "$revision"
+          composer config --json repositories.commerce-candidate '{"type":"path","url":"../commerce/packages/*","options":{"symlink":true,"versions":{"aiarmada/commerce-support":"dev-main","aiarmada/signals":"dev-main","aiarmada/filament-signals":"dev-main"}}}'
+          composer update aiarmada/commerce-support aiarmada/signals aiarmada/filament-signals --with-all-dependencies --minimal-changes --prefer-dist --no-interaction --no-progress
+          php -r 'require "vendor/autoload.php"; foreach (["commerce-support", "signals", "filament-signals"] as $package) { $installed = Composer\InstalledVersions::getInstallPath("aiarmada/".$package); if ($installed === null || realpath($installed) !== realpath("../commerce/packages/".$package)) { exit(1); } }'
+          printf 'Commerce candidate: `%s`\n' "$revision" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install frontend dependencies
         run: npm ci --ignore-scripts
@@ -101,10 +121,14 @@ jobs:
           test -f public/app/manifest.json
           grep -q 'resources/css/approved-v3.css' public/app/manifest.json
 
+      - name: Frontend dependency security audit
+        run: npm audit --audit-level=high
+
       - name: Tests
         run: composer test
 
       - name: Browser visual verification
+        if: matrix.commerce_source == 'published'
         env:
           APP_URL: http://127.0.0.1:8123
         run: |
@@ -126,7 +150,7 @@ jobs:
           "$RUNNER_TEMP/visual-qa/bin/python" tests/browser_quality.py
 
       - name: Upload page screenshots
-        if: always()
+        if: always() && matrix.commerce_source == 'published'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cinematic-v3-page-screenshots

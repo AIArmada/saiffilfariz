@@ -10,3 +10,5 @@ Artisan::command('inspire', function () {
 
 Schedule::command('signals:aggregate-daily --days=2')->hourly();
 Schedule::command('signals:process-alerts')->everyFifteenMinutes();
+Schedule::command('signals:process-inbox')->everyMinute();
+Schedule::command('signals:process-projections')->everyMinute();
