@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/AIArmada/commerce-support.git",
-                "reference": "4185a35ab6100efa92e7ea94fd553b68e9ee6cea"
+                "reference": "995a63a11688a5f27fc3bd2275bf1fdebf9648c3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AIArmada/commerce-support/zipball/4185a35ab6100efa92e7ea94fd553b68e9ee6cea",
-                "reference": "4185a35ab6100efa92e7ea94fd553b68e9ee6cea",
+                "url": "https://api.github.com/repos/AIArmada/commerce-support/zipball/995a63a11688a5f27fc3bd2275bf1fdebf9648c3",
+                "reference": "995a63a11688a5f27fc3bd2275bf1fdebf9648c3",
                 "shasum": ""
             },
             "require": {
@@ -78,8 +78,8 @@
                 "issues": "https://github.com/aiarmada/commerce/issues",
                 "source": "https://github.com/aiarmada/commerce"
             },
-            "time": "2026-12-17T09:31:34+00:00",
-            "published-time": "2026-12-17T09:31:39+00:00"
+            "time": "2026-12-17T19:02:15+00:00",
+            "published-time": "2026-12-17T19:02:20+00:00"
         },
         {
             "name": "aiarmada/filament-signals",
